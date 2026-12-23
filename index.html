@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1d4ed8" />
-  <title>คู่มือเตรียมอธิบายโค้ด — Algorithm Design 2569 (ครบ 9 ข้อ คอม + มือถือ)</title>
+  <title>คู่มือเตรียมอธิบายโค้ด — Algorithm Design 2569 (ครบ 12 ข้อ คอม + มือถือ)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -36,6 +36,8 @@
   --w2-soft: #f5f3ff;
   --w3: #059669;
   --w3-soft: #ecfdf5;
+  --w4: #ea580c;
+  --w4-soft: #fff7ed;
 
   --ok: #15803d;
   --ok-soft: #f0fdf4;
@@ -96,6 +98,8 @@
   --w2-soft: rgba(167, 139, 250, 0.14);
   --w3: #34d399;
   --w3-soft: rgba(52, 211, 153, 0.13);
+  --w4: #fb923c;
+  --w4-soft: rgba(251, 146, 60, 0.14);
 
   --ok: #4ade80;
   --ok-soft: rgba(34, 197, 94, 0.12);
@@ -755,6 +759,7 @@ a {
 .badge-w1 { background: var(--w1-soft); color: var(--w1); border-color: rgba(2, 132, 199, 0.25); }
 .badge-w2 { background: var(--w2-soft); color: var(--w2); border-color: rgba(124, 58, 237, 0.25); }
 .badge-w3 { background: var(--w3-soft); color: var(--w3); border-color: rgba(5, 150, 105, 0.25); }
+.badge-w4 { background: var(--w4-soft); color: var(--w4); border-color: rgba(234, 88, 12, 0.25); }
 .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
 .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
 .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
@@ -1472,6 +1477,103 @@ pre.snippet {
 .arr-cell.hi-amber { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 700; }
 .arr-cell.hi-red { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); font-weight: 700; }
 
+
+/* Week 4 Simulators: Maze Grid & Graph SVG */
+.maze-grid {
+  display: inline-grid;
+  gap: 4px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.maze-cell {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.05;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s, border-color 0.12s;
+  padding: 0;
+}
+
+.maze-cell:hover {
+  border-color: var(--primary);
+  transform: scale(1.04);
+}
+
+.maze-cell small {
+  font-size: 0.58rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.maze-cell.wall {
+  background: #334155;
+  border-color: #1e293b;
+  color: #94a3b8;
+}
+
+.maze-cell.visited {
+  background: var(--info-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.maze-cell.on-path {
+  background: #10b981;
+  border-color: #047857;
+  color: #fff;
+}
+
+.maze-cell.start {
+  background: #2563eb;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+
+.maze-cell.exit {
+  background: #f59e0b;
+  border-color: #b45309;
+  color: #fff;
+}
+
+.maze-cell.exit.reached {
+  background: #ea580c;
+  border-color: #c2410c;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.35);
+}
+
+.graph-svg-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .maze-cell {
+    width: 36px;
+    height: 36px;
+    font-size: 0.7rem;
+  }
+}
+
 /* Timeline bars for Week 3 Greedy */
 .timeline-row {
   margin-bottom: 10px;
@@ -1748,7 +1850,7 @@ pre.snippet {
     <button class="icon-btn" id="drawer-toggle" aria-label="เปิดเมนูโจทย์">☰</button>
     <div class="mobile-title">
       <strong id="m-head-title">Algo Defense 2569</strong>
-      <small id="m-head-sub">คู่มืออธิบายโค้ด 9 ข้อ</small>
+      <small id="m-head-sub">คู่มืออธิบายโค้ด 12 ข้อ</small>
     </div>
     <button class="icon-btn" id="m-search-btn" aria-label="ค้นหา">🔍</button>
     <button class="icon-btn" id="m-theme-toggle" aria-label="สลับธีม">🌙</button>
@@ -1763,7 +1865,7 @@ pre.snippet {
         <div class="brand-logo">AD</div>
         <div class="brand-text">
           <h1>Algo Defense 2569</h1>
-          <span>เตรียมอธิบายโค้ด 10% · ครบ 3 สัปดาห์</span>
+          <span>เตรียมอธิบายโค้ด 10% · ครบ 4 สัปดาห์</span>
         </div>
       </div>
 
@@ -1803,7 +1905,7 @@ pre.snippet {
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="เมนูมือถือ">
     <button class="mnav-btn active" data-mnav="home" type="button"><span class="ico">🏠</span><span>หน้าหลัก</span></button>
-    <button class="mnav-btn" data-mnav="problems" type="button"><span class="ico">📚</span><span>9 ข้อ</span></button>
+    <button class="mnav-btn" data-mnav="problems" type="button"><span class="ico">📚</span><span>12 ข้อ</span></button>
     <button class="mnav-btn" data-mnav="search" type="button"><span class="ico">🔍</span><span>ค้นหา</span></button>
     <button class="mnav-btn" data-mnav="mock" type="button"><span class="ico">🎲</span><span>สุ่มสอบ</span></button>
     <button class="mnav-btn" data-mnav="audit" type="button"><span class="ico">🛡️</span><span>จุดเสี่ยง</span></button>
@@ -1814,7 +1916,7 @@ pre.snippet {
     <div class="modal">
       <div class="modal-head">
         <span>🔍</span>
-        <input id="search-input" type="text" placeholder="ค้นหาคำสำคัญ เช่น lower_bound, 48271LL, rem, k==1, overflow..." />
+        <input id="search-input" type="text" placeholder="ค้นหาคำสำคัญ เช่น lower_bound, 48271LL, rem, k==1, BFS, bipartite, visited..." />
         <button class="btn-xs" id="search-close-btn" type="button">ปิด</button>
       </div>
       <div class="modal-body" id="search-results"></div>
@@ -1833,7 +1935,7 @@ pre.snippet {
   </div>
 
   <script>
-window.SOURCE_CODE = {"cupongduo.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main()\n{\n\n    long long n, k;\n    cin >> n >> k;\n    vector<int> a(n);\n\n    for (int i = 0; i < n; i++)\n    {\n        cin >> a[i];\n    }\n\n    sort(a.begin(), a.end());\n\n    long long cnt = 0;\n\n    for (int i = 0; i < n - 1; i++)\n    {\n        auto lo = lower_bound(a.begin() + i + 1, a.end(), k - a[i]);\n        auto hi = upper_bound(a.begin() + i + 1, a.end(), k - a[i]);\n        \n        cnt += hi - lo;\n\n        \n    }\n\n    cout << cnt << endl;\n\n    return 0;\n}", "market.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include<set>\nusing namespace std;\n\nint main()\n{\n    int Q;\n    cin >> Q;\n\n    long long choice, price;\n    multiset<long long> sale;\n    vector<long long> resault;\n\n    for (int i = 0; i < Q; i++)\n    {\n        cin >> choice >> price;\n        if (choice == 1)\n        {\n            sale.insert(price);\n        }\n        else if (choice == 2)\n        {\n            auto idx = sale.find(price);\n            if (idx != sale.end())\n            {\n                sale.erase(idx);\n            }\n        }\n        else if (choice == 3)\n        {\n            if (sale.empty())\n            {\n                resault.push_back(-1);\n            }\n            else\n            {\n                \n\n                auto idxlow = sale.lower_bound(price);\n\n                if (idxlow == sale.begin())\n                {\n                    resault.push_back(*idxlow);\n                }\n                else if (idxlow == sale.end())\n                {\n                    resault.push_back(*prev(idxlow));\n                }\n                else\n                {\n                    long long left_dis = price - *prev(idxlow);\n                    long long right_dis = *idxlow - price;\n\n                    if (left_dis <= right_dis)\n                    {\n                        resault.push_back(*prev(idxlow));\n                    }\n                    else\n                    {\n                        resault.push_back(*idxlow);\n                    }\n                }\n            }\n        }\n    }\n\n    for (int i = 0; i < resault.size(); i++)\n    {\n        cout << resault[i] << \"\\n\";\n    }\n\n    return 0;\n}", "saletarget.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main()\n{\n\n    long long n, q;\n    cin >> n >> q;\n    vector<long long> resault(q);\n    vector<long long> pref(n + 1);\n    long long num;\n    pref[0] = 0;\n\n    for (int i = 1; i <= n; i++)\n    {\n\n        long long num;\n        cin >> num;\n        pref[i] += num + pref[i - 1];\n    }\n\n    long long start, target;\n    for (int i = 0; i < q; i++)\n    {\n        cin >> start >> target;\n        auto day = lower_bound(pref.begin() + start, pref.end(), pref[start - 1] + target);\n        if (day == pref.end())\n        {\n            resault[i] = -1;\n        }\n        else\n        {\n            long long idx = day - pref.begin();\n            resault[i] = (idx - start) + 1;\n        }\n    }\n\n    for (int i = 0; i < resault.size(); i++)\n    {\n\n        cout << resault[i] << \"\\n\";\n    }\n\n    return 0;\n}", "mou.cpp": "#include <iostream>\n#include <algorithm>\n\nusing namespace std;\n\nconst int MAXN = 200005;\nconst int LOGN = 19; \n\nint st[LOGN][MAXN];\nint lg[MAXN];\n\nint main() {\n    \n\n    int N, Q;\n    if (!(cin >> N >> Q)) return 0;\n\n   \n    lg[1] = 0;\n    for (int i = 2; i <= N; i++) {\n        lg[i] = lg[i / 2] + 1;\n    }\n\n    \n    for (int i = 1; i <= N; i++) {\n        cin >> st[0][i];\n    }\n\n    \n    for (int j = 1; j < LOGN; j++) {\n        for (int i = 1; i + (1 << j) - 1 <= N; i++) {\n            st[j][i] = min(st[j - 1][i], st[j - 1][i + (1 << (j - 1))]);\n        }\n    }\n\n    \n    while (Q--) {\n        int l, r;\n        cin >> l >> r;\n        int k = lg[r - l + 1];\n        cout << min(st[k][l], st[k][r - (1 << k) + 1]) << '\\n';\n    }\n\n    return 0;\n}", "w2.cpp": "#include <iostream>\n#include <algorithm>\n\nusing namespace std;\n\nconst int MAXN = 10000005;\nconst int MAXB = 156260;\nconst int LOGB = 18;\n\nint a[MAXN];\nint st[LOGB][MAXB];\nint lg[MAXB];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int N, Q;\n    long long S;\n    if (!(cin >> N >> S >> Q)) return 0;\n\n    long long cur = S;\n    a[0] = (int)cur;\n    for (int i = 1; i < N; i++) {\n        cur = (cur * 48271LL) % 2147483647LL;\n        a[i] = (int)cur;\n    }\n\n    int M = (N + 63) >> 6;\n    for (int b = 0; b < M; b++) {\n        st[0][b] = 2147483647;\n    }\n    for (int i = 0; i < N; i++) {\n        int b = i >> 6;\n        if (a[i] < st[0][b]) st[0][b] = a[i];\n    }\n\n    lg[1] = 0;\n    for (int i = 2; i <= M; i++) {\n        lg[i] = lg[i >> 1] + 1;\n    }\n\n    for (int j = 1; j < LOGB; j++) {\n        for (int i = 0; i + (1 << j) <= M; i++) {\n            st[j][i] = min(st[j - 1][i], st[j - 1][i + (1 << (j - 1))]);\n        }\n    }\n\n    while (Q--) {\n        int l, r;\n        cin >> l >> r;\n        l--;\n        r--;\n\n        int bl = l >> 6;\n        int br = r >> 6;\n        int ans = a[l];\n\n        if (bl == br) {\n            for (int i = l + 1; i <= r; i++) {\n                if (a[i] < ans) ans = a[i];\n            }\n        } else {\n            int end_l = (bl + 1) << 6;\n            for (int i = l + 1; i < end_l; i++) {\n                if (a[i] < ans) ans = a[i];\n            }\n\n            int start_r = br << 6;\n            for (int i = start_r; i <= r; i++) {\n                if (a[i] < ans) ans = a[i];\n            }\n\n            if (bl + 1 <= br - 1) {\n                int L = bl + 1;\n                int R = br - 1;\n                int k = lg[R - L + 1];\n                int mid_min = min(st[k][L], st[k][R - (1 << k) + 1]);\n                if (mid_min < ans) ans = mid_min;\n            }\n        }\n\n        cout << ans << '\\n';\n    }\n\n    return 0;\n}", "w3.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    \n\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n\n    vector<int> lg(n + 1, 0);\n    for (int i = 2; i <= n; i++) {\n        lg[i] = lg[i / 2] + 1;\n    }\n\n    int K = lg[n];\n    vector<vector<int>> up(K + 1, vector<int>(n + 1));\n    vector<int> depth(n + 1, 0);\n\n    up[0][1] = 1;\n    for (int i = 2; i <= n; i++) {\n        int par;\n        cin >> par;\n        up[0][i] = par;\n        depth[i] = depth[par] + 1;\n    }\n\n    for (int p = 1; p <= K; p++) {\n        for (int i = 1; i <= n; i++) {\n            up[p][i] = up[p - 1][up[p - 1][i]];\n        }\n    }\n\n    while (q--) {\n        int u, v;\n        cin >> u >> v;\n\n        if (depth[u] < depth[v]) swap(u, v);\n\n        int diff = depth[u] - depth[v];\n        for (int p = 0; p <= K; p++) {\n            if (diff & (1 << p)) {\n                u = up[p][u];\n            }\n        }\n\n        if (u == v) {\n            cout << u << '\\n';\n            continue;\n        }\n\n        for (int p = K; p >= 0; p--) {\n            if (up[p][u] != up[p][v]) {\n                u = up[p][u];\n                v = up[p][v];\n            }\n        }\n\n        cout << up[0][u] << '\\n';\n    }\n\n    return 0;\n}", "algo03a_booking.cpp": "#include <iostream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\n\nstruct user {\n    int s;\n    int f;\n};\n\n\nbool cmp(const user &a, const user &b) {\n    return a.f < b.f;\n}\n\nint main() {\n\n\n    int n;\n    cin >> n;\n\n    vector<user> list(n);\n\n\n    for (int i = 0; i < n; i++) {\n        cin >> list[i].s >> list[i].f;\n    }\n\n    sort(list.begin(),list.end(),cmp);\n\n    int count = 0;\n    int lastfinish = -1;\n\n\n    for(int i = 0 ; i < n ; i++){\n\n\n        if(list[i].s >= lastfinish){\n            count++;\n            lastfinish = list[i].f;\n        }\n    }\n\n    cout << count << '\\n';\n\n\n    return 0;\n\n\n\n\n\n\n\n}", "algo03b_tailor.cpp": "#include<iostream>\n#include<algorithm>\n#include<vector>\nusing namespace std;\n\n\nstruct user{\n\n    long long p;\n    long long d;\n};\n\n\nbool cmp(const user &a, const user &b) {\n    return a.d < b.d;\n}\n\n\nint main(){\n\n\n    int n;\n\n    cin >> n;\n\n    vector<user> list(n);\n    for(int i = 0 ; i < n ; i++){\n\n        cin >> list[i].p >> list[i].d;\n    }\n\n\n    sort(list.begin(),list.end(),cmp);\n\n\n    long long cur = 0;\n    long long ans = 0;\n\n\n     for(int i = 0 ; i < n ; i++){\n\n        cur += list[i].p;\n        ans = max(ans , cur - list[i].d);\n    }\n\n    cout << ans << '\\n';\n\n    return 0;\n\n\n\n}", "03c.cpp": "#include<iostream>\n#include<vector>\n#include<algorithm>\n#include<queue>\nusing namespace std;\n\n\nint main(){\n\n    int n,k;\n\n    cin >> n >> k;\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n\n\n\n    for (int i = 0; i < n; i++) {\n        long long x;\n        cin >> x;\n        pq.push(x);\n    }\n\n    if (n <= 1) {\n        cout << 0 << '\\n';\n        return 0;\n    }\n\n    long long ans = 0;\n\n    int rem = (n - 1) % (k - 1);\n    if (rem > 0) {\n        int take = rem + 1;\n        long long sum = 0;\n        for (int i = 0; i < take; i++) {\n            sum += pq.top();\n            pq.pop();\n        }\n        ans += sum;\n        pq.push(sum);\n    }\n\n\n    while (pq.size() > 1) {\n        long long sum = 0;\n        for (int i = 0; i < k; i++) {\n            sum += pq.top();\n            pq.pop();\n        }\n        ans += sum;\n        pq.push(sum);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n\n\n}", "03cn.cpp": "#include <iostream>\n#include <queue>\n#include <vector>\n#include <functional>\nusing namespace std;\n\nint main() {\n    \n\n    int n, k;\n    cin >> n >> k;\n\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n    for (int i = 0; i < n; i++) {\n        long long x;\n        cin >> x;\n        pq.push(x);\n    }\n\n    long long ans = 0;\n\n    while (pq.size() > 1) {\n        long long a = pq.top();\n        pq.pop();\n        long long b = pq.top();\n        pq.pop();\n\n        long long sum = a + b;\n        ans += sum;\n        pq.push(sum);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}"};
+window.SOURCE_CODE = {"cupongduo.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main()\n{\n\n    long long n, k;\n    cin >> n >> k;\n    vector<int> a(n);\n\n    for (int i = 0; i < n; i++)\n    {\n        cin >> a[i];\n    }\n\n    sort(a.begin(), a.end());\n\n    long long cnt = 0;\n\n    for (int i = 0; i < n - 1; i++)\n    {\n        auto lo = lower_bound(a.begin() + i + 1, a.end(), k - a[i]);\n        auto hi = upper_bound(a.begin() + i + 1, a.end(), k - a[i]);\n        \n        cnt += hi - lo;\n\n        \n    }\n\n    cout << cnt << endl;\n\n    return 0;\n}", "market.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include<set>\nusing namespace std;\n\nint main()\n{\n    int Q;\n    cin >> Q;\n\n    long long choice, price;\n    multiset<long long> sale;\n    vector<long long> resault;\n\n    for (int i = 0; i < Q; i++)\n    {\n        cin >> choice >> price;\n        if (choice == 1)\n        {\n            sale.insert(price);\n        }\n        else if (choice == 2)\n        {\n            auto idx = sale.find(price);\n            if (idx != sale.end())\n            {\n                sale.erase(idx);\n            }\n        }\n        else if (choice == 3)\n        {\n            if (sale.empty())\n            {\n                resault.push_back(-1);\n            }\n            else\n            {\n                \n\n                auto idxlow = sale.lower_bound(price);\n\n                if (idxlow == sale.begin())\n                {\n                    resault.push_back(*idxlow);\n                }\n                else if (idxlow == sale.end())\n                {\n                    resault.push_back(*prev(idxlow));\n                }\n                else\n                {\n                    long long left_dis = price - *prev(idxlow);\n                    long long right_dis = *idxlow - price;\n\n                    if (left_dis <= right_dis)\n                    {\n                        resault.push_back(*prev(idxlow));\n                    }\n                    else\n                    {\n                        resault.push_back(*idxlow);\n                    }\n                }\n            }\n        }\n    }\n\n    for (int i = 0; i < resault.size(); i++)\n    {\n        cout << resault[i] << \"\\n\";\n    }\n\n    return 0;\n}", "saletarget.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main()\n{\n\n    long long n, q;\n    cin >> n >> q;\n    vector<long long> resault(q);\n    vector<long long> pref(n + 1);\n    long long num;\n    pref[0] = 0;\n\n    for (int i = 1; i <= n; i++)\n    {\n\n        long long num;\n        cin >> num;\n        pref[i] += num + pref[i - 1];\n    }\n\n    long long start, target;\n    for (int i = 0; i < q; i++)\n    {\n        cin >> start >> target;\n        auto day = lower_bound(pref.begin() + start, pref.end(), pref[start - 1] + target);\n        if (day == pref.end())\n        {\n            resault[i] = -1;\n        }\n        else\n        {\n            long long idx = day - pref.begin();\n            resault[i] = (idx - start) + 1;\n        }\n    }\n\n    for (int i = 0; i < resault.size(); i++)\n    {\n\n        cout << resault[i] << \"\\n\";\n    }\n\n    return 0;\n}", "mou.cpp": "#include <iostream>\n#include <algorithm>\n\nusing namespace std;\n\nconst int MAXN = 200005;\nconst int LOGN = 19; \n\nint st[LOGN][MAXN];\nint lg[MAXN];\n\nint main() {\n    \n\n    int N, Q;\n    if (!(cin >> N >> Q)) return 0;\n\n   \n    lg[1] = 0;\n    for (int i = 2; i <= N; i++) {\n        lg[i] = lg[i / 2] + 1;\n    }\n\n    \n    for (int i = 1; i <= N; i++) {\n        cin >> st[0][i];\n    }\n\n    \n    for (int j = 1; j < LOGN; j++) {\n        for (int i = 1; i + (1 << j) - 1 <= N; i++) {\n            st[j][i] = min(st[j - 1][i], st[j - 1][i + (1 << (j - 1))]);\n        }\n    }\n\n    \n    while (Q--) {\n        int l, r;\n        cin >> l >> r;\n        int k = lg[r - l + 1];\n        cout << min(st[k][l], st[k][r - (1 << k) + 1]) << '\\n';\n    }\n\n    return 0;\n}", "w2.cpp": "#include <iostream>\n#include <algorithm>\n\nusing namespace std;\n\nconst int MAXN = 10000005;\nconst int MAXB = 156260;\nconst int LOGB = 18;\n\nint a[MAXN];\nint st[LOGB][MAXB];\nint lg[MAXB];\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int N, Q;\n    long long S;\n    if (!(cin >> N >> S >> Q)) return 0;\n\n    long long cur = S;\n    a[0] = (int)cur;\n    for (int i = 1; i < N; i++) {\n        cur = (cur * 48271LL) % 2147483647LL;\n        a[i] = (int)cur;\n    }\n\n    int M = (N + 63) >> 6;\n    for (int b = 0; b < M; b++) {\n        st[0][b] = 2147483647;\n    }\n    for (int i = 0; i < N; i++) {\n        int b = i >> 6;\n        if (a[i] < st[0][b]) st[0][b] = a[i];\n    }\n\n    lg[1] = 0;\n    for (int i = 2; i <= M; i++) {\n        lg[i] = lg[i >> 1] + 1;\n    }\n\n    for (int j = 1; j < LOGB; j++) {\n        for (int i = 0; i + (1 << j) <= M; i++) {\n            st[j][i] = min(st[j - 1][i], st[j - 1][i + (1 << (j - 1))]);\n        }\n    }\n\n    while (Q--) {\n        int l, r;\n        cin >> l >> r;\n        l--;\n        r--;\n\n        int bl = l >> 6;\n        int br = r >> 6;\n        int ans = a[l];\n\n        if (bl == br) {\n            for (int i = l + 1; i <= r; i++) {\n                if (a[i] < ans) ans = a[i];\n            }\n        } else {\n            int end_l = (bl + 1) << 6;\n            for (int i = l + 1; i < end_l; i++) {\n                if (a[i] < ans) ans = a[i];\n            }\n\n            int start_r = br << 6;\n            for (int i = start_r; i <= r; i++) {\n                if (a[i] < ans) ans = a[i];\n            }\n\n            if (bl + 1 <= br - 1) {\n                int L = bl + 1;\n                int R = br - 1;\n                int k = lg[R - L + 1];\n                int mid_min = min(st[k][L], st[k][R - (1 << k) + 1]);\n                if (mid_min < ans) ans = mid_min;\n            }\n        }\n\n        cout << ans << '\\n';\n    }\n\n    return 0;\n}", "w3.cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    \n\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n\n    vector<int> lg(n + 1, 0);\n    for (int i = 2; i <= n; i++) {\n        lg[i] = lg[i / 2] + 1;\n    }\n\n    int K = lg[n];\n    vector<vector<int>> up(K + 1, vector<int>(n + 1));\n    vector<int> depth(n + 1, 0);\n\n    up[0][1] = 1;\n    for (int i = 2; i <= n; i++) {\n        int par;\n        cin >> par;\n        up[0][i] = par;\n        depth[i] = depth[par] + 1;\n    }\n\n    for (int p = 1; p <= K; p++) {\n        for (int i = 1; i <= n; i++) {\n            up[p][i] = up[p - 1][up[p - 1][i]];\n        }\n    }\n\n    while (q--) {\n        int u, v;\n        cin >> u >> v;\n\n        if (depth[u] < depth[v]) swap(u, v);\n\n        int diff = depth[u] - depth[v];\n        for (int p = 0; p <= K; p++) {\n            if (diff & (1 << p)) {\n                u = up[p][u];\n            }\n        }\n\n        if (u == v) {\n            cout << u << '\\n';\n            continue;\n        }\n\n        for (int p = K; p >= 0; p--) {\n            if (up[p][u] != up[p][v]) {\n                u = up[p][u];\n                v = up[p][v];\n            }\n        }\n\n        cout << up[0][u] << '\\n';\n    }\n\n    return 0;\n}", "algo03a_booking.cpp": "#include <iostream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\n\nstruct user {\n    int s;\n    int f;\n};\n\n\nbool cmp(const user &a, const user &b) {\n    return a.f < b.f;\n}\n\nint main() {\n\n\n    int n;\n    cin >> n;\n\n    vector<user> list(n);\n\n\n    for (int i = 0; i < n; i++) {\n        cin >> list[i].s >> list[i].f;\n    }\n\n    sort(list.begin(),list.end(),cmp);\n\n    int count = 0;\n    int lastfinish = -1;\n\n\n    for(int i = 0 ; i < n ; i++){\n\n\n        if(list[i].s >= lastfinish){\n            count++;\n            lastfinish = list[i].f;\n        }\n    }\n\n    cout << count << '\\n';\n\n\n    return 0;\n\n\n\n\n\n\n\n}", "algo03b_tailor.cpp": "#include<iostream>\n#include<algorithm>\n#include<vector>\nusing namespace std;\n\n\nstruct user{\n\n    long long p;\n    long long d;\n};\n\n\nbool cmp(const user &a, const user &b) {\n    return a.d < b.d;\n}\n\n\nint main(){\n\n\n    int n;\n\n    cin >> n;\n\n    vector<user> list(n);\n    for(int i = 0 ; i < n ; i++){\n\n        cin >> list[i].p >> list[i].d;\n    }\n\n\n    sort(list.begin(),list.end(),cmp);\n\n\n    long long cur = 0;\n    long long ans = 0;\n\n\n     for(int i = 0 ; i < n ; i++){\n\n        cur += list[i].p;\n        ans = max(ans , cur - list[i].d);\n    }\n\n    cout << ans << '\\n';\n\n    return 0;\n\n\n\n}", "03c.cpp": "#include<iostream>\n#include<vector>\n#include<algorithm>\n#include<queue>\nusing namespace std;\n\n\nint main(){\n\n    int n,k;\n\n    cin >> n >> k;\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n\n\n\n    for (int i = 0; i < n; i++) {\n        long long x;\n        cin >> x;\n        pq.push(x);\n    }\n\n    if (n <= 1) {\n        cout << 0 << '\\n';\n        return 0;\n    }\n\n    long long ans = 0;\n\n    int rem = (n - 1) % (k - 1);\n    if (rem > 0) {\n        int take = rem + 1;\n        long long sum = 0;\n        for (int i = 0; i < take; i++) {\n            sum += pq.top();\n            pq.pop();\n        }\n        ans += sum;\n        pq.push(sum);\n    }\n\n\n    while (pq.size() > 1) {\n        long long sum = 0;\n        for (int i = 0; i < k; i++) {\n            sum += pq.top();\n            pq.pop();\n        }\n        ans += sum;\n        pq.push(sum);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n\n\n}", "03cn.cpp": "#include <iostream>\n#include <queue>\n#include <vector>\n#include <functional>\nusing namespace std;\n\nint main() {\n    \n\n    int n, k;\n    cin >> n >> k;\n\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n    for (int i = 0; i < n; i++) {\n        long long x;\n        cin >> x;\n        pq.push(x);\n    }\n\n    long long ans = 0;\n\n    while (pq.size() > 1) {\n        long long a = pq.top();\n        pq.pop();\n        long long b = pq.top();\n        pq.pop();\n\n        long long sum = a + b;\n        ans += sum;\n        pq.push(sum);\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}", "4a.cpp": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main() {\n    \n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n\n    vector<vector<int>> adj(n + 1);\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    vector<char> visited(n + 1, 0);\n    vector<int> st;\n    st.reserve(n);\n\n    int groups = 0;\n    int max_size = 0;\n\n    for (int i = 1; i <= n; i++) {\n        if (!visited[i]) {\n            groups++;\n            int cur_size = 0;\n            visited[i] = 1;\n            st.push_back(i);\n\n            while (!st.empty()) {\n                int u = st.back();\n                st.pop_back();\n                cur_size++;\n\n                for (int v : adj[u]) {\n                    if (!visited[v]) {\n                        visited[v] = 1;\n                        st.push_back(v);\n                    }\n                }\n            }\n\n            if (cur_size > max_size) {\n                max_size = cur_size;\n            }\n        }\n    }\n\n    cout << groups << \" \" << max_size << \"\\n\";\n\n    return 0;\n}", "4b.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int r, c;\n    if (!(cin >> r >> c)) return 0;\n\n    vector<string> grid(r);\n    int sr = -1, sc = -1;\n\n    for (int i = 0; i < r; i++) {\n        cin >> grid[i];\n        for (int j = 0; j < c; j++) {\n            if (grid[i][j] == 'S') {\n                sr = i;\n                sc = j;\n            }\n        }\n    }\n\n    int dr[4] = {-1, 1, 0, 0};\n    int dc[4] = {0, 0, -1, 1};\n    char dir_ch[4] = {'U', 'D', 'L', 'R'};\n\n    vector<string> parent_dir(r, string(c, 0));\n    queue<pair<int, int>> q;\n\n    parent_dir[sr][sc] = 'S';\n    q.push({sr, sc});\n\n    int er = -1, ec = -1;\n\n    while (!q.empty()) {\n        int cr = q.front().first;\n        int cc = q.front().second;\n        q.pop();\n\n        if (grid[cr][cc] == 'E') {\n            er = cr;\n            ec = cc;\n            break;\n        }\n\n        for (int i = 0; i < 4; i++) {\n            int nr = cr + dr[i];\n            int nc = cc + dc[i];\n\n            if (nr >= 0 && nr < r && nc >= 0 && nc < c && grid[nr][nc] != '#' && parent_dir[nr][nc] == 0) {\n                parent_dir[nr][nc] = dir_ch[i];\n                q.push({nr, nc});\n            }\n        }\n    }\n\n    if (er == -1) {\n        cout << -1 << \"\\n\";\n        return 0;\n    }\n\n    string path = \"\";\n    int cr = er, cc = ec;\n    while (parent_dir[cr][cc] != 'S') {\n        char d = parent_dir[cr][cc];\n        path.push_back(d);\n        if (d == 'U') cr++;\n        else if (d == 'D') cr--;\n        else if (d == 'L') cc++;\n        else if (d == 'R') cc--;\n    }\n\n    reverse(path.begin(), path.end());\n    cout << path.size() << \"\\n\" << path << \"\\n\";\n\n    return 0;\n}", "4c.cpp": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n\n    vector<vector<int>> adj(n + 1);\n    for (int i = 0; i < m; i++) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    vector<int> color(n + 1, -1);\n    vector<int> parent(n + 1, 0);\n    vector<int> depth(n + 1, 0);\n    queue<int> q;\n\n    for (int i = 1; i <= n; i++) {\n        if (color[i] != -1) continue;\n\n        color[i] = 0;\n        parent[i] = 0;\n        depth[i] = 0;\n        q.push(i);\n\n        while (!q.empty()) {\n            int u = q.front();\n            q.pop();\n\n            for (int v : adj[u]) {\n                if (color[v] == -1) {\n                    color[v] = color[u] ^ 1;\n                    parent[v] = u;\n                    depth[v] = depth[u] + 1;\n                    q.push(v);\n                } else if (color[v] == color[u]) {\n                    vector<int> path_u, path_v;\n                    int a = u, b = v;\n\n                    while (depth[a] > depth[b]) {\n                        path_u.push_back(a);\n                        a = parent[a];\n                    }\n                    while (depth[b] > depth[a]) {\n                        path_v.push_back(b);\n                        b = parent[b];\n                    }\n                    while (a != b) {\n                        path_u.push_back(a);\n                        path_v.push_back(b);\n                        a = parent[a];\n                        b = parent[b];\n                    }\n                    path_u.push_back(a);\n\n                    reverse(path_v.begin(), path_v.end());\n                    for (int x : path_v) {\n                        path_u.push_back(x);\n                    }\n\n                    cout << \"NO\\n\";\n                    cout << path_u.size() << \"\\n\";\n                    for (size_t j = 0; j < path_u.size(); j++) {\n                        if (j > 0) cout << \" \";\n                        cout << path_u[j];\n                    }\n                    cout << \"\\n\";\n                    return 0;\n                }\n            }\n        }\n    }\n\n    cout << \"YES\\n\";\n    for (int i = 1; i <= n; i++) {\n        cout << (color[i] == 0 ? 'A' : 'B');\n    }\n    cout << \"\\n\";\n\n    return 0;\n}"};
 
 window.PROBLEMS_W1 = [
   {
@@ -2705,8 +2807,803 @@ window.PROBLEMS_W3 = [
 ];
 
 
+window.PROBLEMS_W4 = [
+  {
+    "id": "w4-groups",
+    "week": 4,
+    "codeLabel": "04A",
+    "file": "4a.cpp",
+    "title": "กลุ่มเพื่อนในหอพัก (Connected Components)",
+    "subtitle": "นับจำนวนกลุ่มเพื่อนและขนาดกลุ่มใหญ่สุด ด้วย Iterative DFS (ใช้ stack vector แทน recursion)",
+    "algoTag": "Iterative DFS (Explicit Stack)",
+    "timeComplexity": "O(N + M)",
+    "spaceComplexity": "O(N + M)",
+    "fastIO": false,
+    "longLongStatus": "ok",
+    "riskLevel": "ต่ำ (ขาด Fast I/O)",
+    "keywords": [
+      "connected components",
+      "dfs",
+      "iterative",
+      "stack",
+      "stack overflow",
+      "visited",
+      "char",
+      "reserve",
+      "groups",
+      "max_size",
+      "undirected",
+      "isolated",
+      "m=0",
+      "dsu",
+      "union-find",
+      "bfs"
+    ],
+    "summary": "สร้างกราฟไม่มีทิศทางด้วย Adjacency List แล้ววนไล่นิสิต 1..N หากใครยังไม่ถูกเยี่ยม (!visited[i]) แปลว่าเจอกลุ่มใหม่ (groups++) จากนั้นใช้ vector<int> st เป็น stack จำลอง DFS แบบไม่เรียกตัวเอง (กัน Stack Overflow บนสายยาว 2×10⁵) มาร์ก visited ทันทีก่อน push แล้วนับขนาด cur_size เพื่อหา max_size",
+    "elevatorPitch": "ข้อนี้ต้องการนับจำนวน Connected Components และหาขนาดกลุ่มที่ใหญ่ที่สุดในกราฟไม่มีทิศทางครับ ผมสร้าง Adjacency List แล้ววนลูปครบทุกโหนด 1..N ถ้าเจอโหนดที่ยังไม่เคยไปก็เริ่มกลุ่มใหม่แล้วทำ Iterative DFS โดยใช้ vector<int> st ที่ reserve(n) ไว้เป็น stack เองแทนการเขียนฟังก์ชัน recursive เพื่อไม่ให้เกิด Stack Overflow เมื่อกราฟเป็นสายยาวถึง 2×10⁵ คน และมาร์ก visited[v] = 1 ทันทีก่อน push เพื่อไม่ให้โหนดซ้ำเข้า stack หรือถูกนับเกิน เวลาทำงานคือ O(N + M) ครับ",
+    "fourQ": {
+      "correct": "เมื่อเริ่ม DFS จากโหนด i ที่ยังไม่ถูก visited จะไล่ตามเส้นเชื่อมไปถึงทุกโหนดที่ส่งข่าวถึง i ได้ทั้งหมดพอดี 1 ครั้ง (เพราะมาร์ก visited[v] = 1 ก่อน push เสมอ) ดังนั้นการเข้า if (!visited[i]) หนึ่งครั้งจึงเท่ากับ 1 Connected Component และ cur_size เท่ากับจำนวนสมาชิกจริงของกลุ่มนั้น รวมทั้งนิสิตที่ไม่มีเพื่อน (degree 0) ก็ได้กลุ่มขนาด 1 ถูกต้องครับ",
+      "complexity": "อ่านและสร้าง adj ใช้ O(N + M) (บรรทัด 11–17) ลูปนอกวิ่ง N รอบ (บรรทัด 26) แต่แต่ละโหนดถูก push และ pop จาก st เพียงครั้งเดียวตลอดทั้งโปรแกรม และแต่ละเส้นเชื่อมถูกพิจารณาใน adj[u] 2 ครั้ง (จาก u และจาก v) รวมเป็น O(N + M) หน่วยความจำ O(N + M)",
+      "counterexample": "1) DFS แบบเรียกตัวเอง (Recursive DFS) บนสายเพื่อนยาว 1-2-3-...-200000 → ความลึก call stack 2×10⁵ เกิน stack limit → Stack Overflow (Runtime Error)!  2) ไม่ใช้ลูปนอก 1..N (เริ่มแค่จากโหนด 1) → พลาดกลุ่มอื่นที่เชื่อมไม่ถึงโหนด 1 และนิสิตโดดเดี่ยว (เช่น คนที่ 7 หรือกรณี M = 0)!  3) ใช้ Adjacency Matrix ขนาด N×N → 4×10¹⁰ ช่อง MLE/TLE ทันที!",
+      "whatIf": "ถ้าอยากได้ O(N) space โดยไม่เก็บ adj → เปลี่ยนเป็น DSU (Union-Find) พร้อม size[]! | ถ้าอยากเปลี่ยนเป็น BFS → เปลี่ยน st (vector) เป็น queue (front/pop) คำตอบเท่าเดิมเป๊ะ! | ถ้าถาม 'ต้องเพิ่มเส้นเชื่อมอย่างน้อยกี่เส้นเพื่อให้ทั้งหอรู้จักกันหมด' → ตอบ groups - 1! | ถ้าต้องการขนาดของ 'ทุกกลุ่ม' เรียงจากมากไปน้อย → push cur_size ลง vector แล้ว sort!"
+    },
+    "lineNotes": [
+      {
+        "lines": [
+          8,
+          9
+        ],
+        "kind": "warn",
+        "tag": "ขาด Fast I/O",
+        "title": "int n, m; แต่ยังไม่ได้ใส่ Fast I/O",
+        "body": "ใช้ int เพียงพอเพราะ N, M ≤ 2×10⁵ (groups, max_size ≤ 2×10⁵) แต่โค้ดนี้ยังไม่ได้ใส่ ios_base::sync_with_stdio(false); cin.tie(NULL); ถ้า M = 2×10⁵ ต้องอ่านเลขถึง 400,002 ตัว อาจช้ากว่าไฟล์ 4b/4c บนเครื่องตรวจบางตัว แนะนำพูดบอกอาจารย์ได้เลยว่ารู้จุดนี้!",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          11,
+          17
+        ],
+        "kind": "key",
+        "tag": "Adjacency List",
+        "title": "สร้างกราฟไม่มีทิศทางด้วย vector<vector<int>>",
+        "body": "ความเป็นเพื่อนเป็นความสัมพันธ์สองทาง จึงต้อง push ทั้ง adj[u].push_back(v) และ adj[v].push_back(u) ใช้พื้นที่แค่ O(N + M) (~7–10 MB สำหรับ 2×10⁵) ต่างจาก Adjacency Matrix ที่ต้องใช้ถึง 200,000² ช่อง (MLE ทันที!)",
+        "o": "O(N + M)"
+      },
+      {
+        "lines": [
+          19
+        ],
+        "kind": "info",
+        "tag": "ประหยัด/เร็ว",
+        "title": "vector<char> visited(n + 1, 0);",
+        "body": "ทริคดีๆ: ใช้ char (1 byte/คน = 0.2 MB) แทน vector<bool> เพื่อหลีกเลี่ยง overhead จาก bit-packing และอ่าน/เขียนช่องได้ตรงไปตรงมา (0 = ยังไม่เยี่ยม, 1 = เยี่ยมแล้ว)",
+        "o": "Space O(N)"
+      },
+      {
+        "lines": [
+          20,
+          21
+        ],
+        "kind": "key",
+        "tag": "กัน Stack Overflow!",
+        "title": "vector<int> st; st.reserve(n);",
+        "body": "จุดสำคัญที่ PDF เตือนไว้ตรงๆ! ถ้าเขียน DFS แบบ recursive บนสายเพื่อนยาว 2×10⁵ จะกิน call stack จนพังได้ การใช้ vector เป็น explicit stack บน heap แทนปลอดภัย 100% และการ reserve(n) ช่วยจองพื้นที่ครั้งเดียว (~0.8 MB) ไม่ต้อง reallocate ระหว่าง push และนำกลับมาใช้ซ้ำทุกกลุ่มได้เพราะแต่ละรอบจบเมื่อ st ว่าง!",
+        "o": "Space O(N)"
+      },
+      {
+        "lines": [
+          26,
+          29
+        ],
+        "kind": "key",
+        "tag": "ครบทุกกลุ่ม",
+        "title": "for (int i = 1; i <= n; i++) if (!visited[i])",
+        "body": "จำเป็นต้องวนครบทุกคน 1..N เพราะกราฟอาจไม่เชื่อมโยงกัน (disconnected) และอาจมีนิสิตที่ไม่มีเพื่อนเลย (เช่น คนที่ 7 ในตัวอย่าง หรือ M = 0 ที่ต้องตอบ N 1) ทุกครั้งที่เจอคนยังไม่เคยเยี่ยม = ขึ้นกลุ่มใหม่ groups++",
+        "o": "O(N)"
+      },
+      {
+        "lines": [
+          30,
+          31
+        ],
+        "kind": "key",
+        "tag": "Invariant สำคัญ!",
+        "title": "visited[i] = 1; ก่อน st.push_back(i);",
+        "body": "มาร์กว่าเยี่ยมแล้วทันทีตอน push (ไม่ใช่รอตอน pop!) เพื่อการันตีว่าแต่ละโหนดจะถูก push เข้า st เพียงครั้งเดียวเท่านั้น — ทำให้ขนาด stack ไม่มีทางเกิน N (ตรงกับ st.reserve(n)) และ cur_size ไม่มีทางนับซ้ำ!",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          33,
+          44
+        ],
+        "kind": "key",
+        "tag": "หัวใจ Iterative DFS",
+        "title": "ป๊อป u นับ cur_size++ แล้ว push เพื่อนที่ยังไม่เยี่ยม",
+        "body": "ทำงานเหมือน recursive DFS ทุกประการ (LIFO: back() + pop_back()) และภายในลูปเพื่อนบ้านก็มาร์ก visited[v] = 1 ก่อน push_back(v) เช่นเดียวกัน (บรรทัด 40–41) เนื่องจากไม่มี self-loop และไม่มีขอบซ้ำ ทุกเส้นเชื่อมจึงถูกตรวจ 2 ครั้งพอดี",
+        "o": "O(N + M) รวม"
+      },
+      {
+        "lines": [
+          46,
+          48
+        ],
+        "kind": "info",
+        "tag": "อัปเดตคำตอบ",
+        "title": "if (cur_size > max_size) max_size = cur_size;",
+        "body": "เพราะโจทย์รับประกัน N ≥ 1 จึงมีอย่างน้อย 1 กลุ่มและ max_size อย่างน้อย 1 เสมอ (หาก M = 0 จะตอบ N 1 ถูกต้อง!)",
+        "o": "O(1)"
+      }
+    ],
+    "proof": {
+      "informal": "นึกภาพว่าเรามีรายชื่อนักเรียน 1..N แล้วเดินไล่ทีละคน ถ้าคนที่ i ยังไม่ถูกติดสติกเกอร์ว่า 'มีกลุ่มแล้ว' เราก็เปิดกลุ่มใหม่ 1 กลุ่ม จดชื่อเขาใส่กระดาษทด (st) แล้วติดสติกเกอร์ทันที จากนั้นหยิบคนบนสุดมาดูเพื่อนที่ยังไม่มีสติกเกอร์ ติดสติกเกอร์แล้วจดต่อลงกระดาษ ทำจนกระดาษทดว่าง ก็จะได้สมาชิกทุกคนที่ส่งข่าวถึง i ได้ครบเป๊ะแบบไม่นับใครซ้ำแม้แต่คนเดียว!",
+      "formal": "Invariant: ณ ทุกเวลา โหนด v ที่ถูกตั้ง visited[v] = 1 คือโหนดที่ถูก push เข้า st ไปแล้วเพียง 1 ครั้ง (ถูก pop และนับเข้า cur_size ไปแล้ว หรือกำลังรออยู่ใน st) และทุกโหนดที่เข้าถึงได้จาก i ผ่านเส้นเชื่อมใน G จะถูกเยี่ยมก่อนที่ st จะว่าง\nดังนั้นแต่ละรอบของ if (!visited[i]) จะเยี่ยมทั้ง Connected Component C ของ i พอดี 1 ครั้ง ทำให้:\n• groups = จำนวน Connected Components ทั้งหมด\n• cur_size = |C| (ไม่ขาดไม่เกิน)\n• max_size = max_C |C|\nเวลาทำงาน: push/pop รวม = N ครั้ง, วนลูป adj รวม = Σ deg(u) = 2M ครั้ง ⇒ O(N + M)",
+      "breakdown": [
+        {
+          "part": "อ่านข้อมูล & สร้าง adj (บรรทัด 11–17)",
+          "time": "O(N + M)",
+          "note": "ใส่ขอบแบบสองทาง 2M ตัว (~7–10 MB)"
+        },
+        {
+          "part": "จอง visited + st.reserve(n) (บรรทัด 19–21)",
+          "time": "O(N)",
+          "note": "visited 0.2 MB + st 0.8 MB"
+        },
+        {
+          "part": "ลูปนอก i = 1..N (บรรทัด 26)",
+          "time": "O(N)",
+          "note": "เช็ก visited[i] คนละ 1 ครั้ง"
+        },
+        {
+          "part": "ลูป while (!st.empty()) รวมทุกกลุ่ม (บรรทัด 33–44)",
+          "time": "O(N + M)",
+          "note": "pop รวม N ครั้ง, ตรวจ adj รวม 2M ครั้ง"
+        },
+        {
+          "part": "รวม Time / Space",
+          "time": "O(N + M)",
+          "note": "เร็วและต่ำกว่า 1s / 256 MB มาก (ขาดแค่ Fast I/O)"
+        }
+      ]
+    },
+    "counterexamples": [
+      {
+        "title": "ใช้ Recursive DFS กับกราฟสายเพื่อนยาว N = 200,000",
+        "input": "n = 200000, m = 199999\n1 2\n2 3\n...\n199999 200000",
+        "badLabel": "void dfs(int u) { ... dfs(v); }",
+        "badResult": "Call stack ลึก 200,000 ชั้น เกิน stack limit ของระบบตรวจ (เช่น 8 MB) → Stack Overflow (RE / Segfault)!",
+        "goodLabel": "4a.cpp (Iterative Stack)",
+        "goodResult": "ใช้ vector<int> st บน heap (0.8 MB) → ไม่มี recursion เลย ผ่านฉลุยได้ 40 คะแนนหลัง!"
+      },
+      {
+        "title": "มาร์ก visited[u] = 1 ตอน 'pop' แทนตอน 'push' (และไม่เช็กซ้ำ)",
+        "input": "n = 4, m = 4 (วงกลม หรือรูปเพชร)\n1 2, 1 3, 2 4, 3 4",
+        "badLabel": "pop u → if visited=0 set 1 แล้วไม่เช็กก่อนนับ",
+        "badResult": "โหนด 4 ถูก push จากทั้ง 2 และ 3 เข้า stack ซ้ำ 2 รอบ → cur_size นับ 4 ซ้ำเป็น 5 (และกราฟแน่น push ได้ถึง O(M) ล้น reserve(n)!)",
+        "goodLabel": "4a.cpp (มาร์กก่อน push)",
+        "goodResult": "ตอน 2 push 4 ก็ตั้ง visited[4] = 1 ทันที พอ 3 มาเห็นก็ข้าม → ตอบ 1 4 ถูกต้อง!"
+      },
+      {
+        "title": "เริ่ม DFS แค่จากโหนด 1 (ลืมลูปนอก 1..N)",
+        "input": "7 5\n1 2\n3 2\n4 5\n6 4\n5 6   (ตัวอย่างจาก PDF)",
+        "badLabel": "dfs(1) ครั้งเดียว",
+        "badResult": "เจอแค่ {1, 2, 3} → พลาด {4, 5, 6} และ {7} ตอบ 1 3 (ผิด! ต้อง 3 3!)",
+        "goodLabel": "4a.cpp",
+        "goodResult": "ไล่ครบ i=1..7 ได้ {1,2,3}, {4,5,6}, {7} → ตอบ 3 3!"
+      },
+      {
+        "title": "ใช้ Adjacency Matrix (bool adj[N][N]) หรือลืมกรณี M = 0",
+        "input": "กรณี A: N = 200,000 (Matrix)\nกรณี B: N = 5, M = 0",
+        "badLabel": "Matrix / เริ่ม max_size = 0 แต่ข้ามคนที่ไม่มีขอบ",
+        "badResult": "Matrix ใช้ 4×10¹⁰ bytes (~40 GB) → MLE ทันที! และถ้าวนเฉพาะขอบจะพลาด M = 0 ตอบ 0 0",
+        "goodLabel": "4a.cpp",
+        "goodResult": "Adjacency List ใช้ ~8 MB และ M = 0 วน i=1..5 → ตอบ 5 1 ถูกต้อง!"
+      }
+    ],
+    "whatIf": [
+      {
+        "q": "ถ้าเปลี่ยนจาก DFS (stack) เป็น BFS (queue) คำตอบจะเหมือนเดิมไหม?",
+        "a": "เหมือนเดิม 100% ครับ! เพราะ Connected Component ขึ้นอยู่กับ 'เข้าถึงถึงกันได้หรือไม่' ไม่ขึ้นกับลำดับการเยี่ยม (แค่เปลี่ยน vector<int> st เป็น queue<int> q, back/pop_back เป็น front/pop) เวลายังเป็น O(N + M) เท่ากัน!"
+      },
+      {
+        "q": "ถ้าอยากประหยัด RAM ไม่เก็บ Adjacency List เลย (เช่น M ใหญ่มาก)?",
+        "a": "ใช้ DSU (Disjoint Set Union / Union-Find) แทนได้เลยครับ! ใช้แค่ parent[] กับ sz[] ขนาด O(N) อ่านขอบ (u, v) มาแล้ว unite(u, v) ทีละเส้นได้เลย ไม่ต้องเก็บขอบไว้ใน memory เลย (เวลา O(M α(N)))!",
+        "code": "int findp(int x) { while (p[x] != x) { p[x] = p[p[x]]; x = p[x]; } return x; }\n// ตอนรวม: if (a != b) { if (sz[a] < sz[b]) swap(a, b); p[b] = a; sz[a] += sz[b]; groups--; max_sz = max(max_sz, sz[a]); }"
+      },
+      {
+        "q": "ถ้าโจทย์ถามเพิ่มว่า 'ต้องจับคู่เพื่อนใหม่กี่คู่เพื่อให้ทั้งหอรู้จักกันหมด'?",
+        "a": "ตอบ groups - 1 ครับ! เพราะการเชื่อมกลุ่มต่างกัน 1 คู่จะลดจำนวนกลุ่มลง 1 เสมอ (เชื่อมต่อกันเป็นต้นไม้ระหว่างกลุ่ม)"
+      },
+      {
+        "q": "ถ้าโจทย์เพิ่มคำถาม Q ข้อถามว่า 'นิสิต a กับ b อยู่กลุ่มเดียวกันไหม?'",
+        "a": "เปลี่ยน visited[v] จาก 0/1 เป็น comp_id[v] = groups (หมายเลขกลุ่ม)! จากนั้นตอบแต่ละคำถามใน O(1) ด้วยการเช็ก comp_id[a] == comp_id[b] ได้เลย!"
+      },
+      {
+        "q": "ถ้าโจทย์ยอมให้ 'มีความเป็นเพื่อนซ้ำ (u v โผล่หลายรอบ)' หรือ self-loop (u == u)?",
+        "a": "โค้ด 4a.cpp ยังทำงานถูกต้อง 100% ครับ! เพราะมี if (!visited[v]) ดักอยู่ จึงไม่ดันโหนดเดิมซ้ำ (แต่ถ้าขอบซ้ำเยอะมากเวลาจะยังเป็น O(N + M) ตามจำนวนขอบที่รับเข้ามา)"
+      },
+      {
+        "q": "ถ้าความลึกสายเพื่อนยาว 2×10⁵ แต่อาจารย์บังคับถามว่า 'ถ้าเขียน recursive ทำยังไงไม่ให้พัง?'",
+        "a": "ต้องเพิ่ม stack size ของ process (เช่น ulimit -s unlimited หรือ compiler flag บน Windows) ซึ่งเราคุมบนระบบตรวจไม่ได้ครับ ดังนั้นการเขียน Iterative DFS/BFS หรือ DSU จึงปลอดภัยที่สุด!"
+      }
+    ],
+    "qa": [
+      {
+        "q": "ทำไมข้อนี้ต้องเขียน Iterative DFS (ใช้ vector<int> st) แทน Recursive DFS?",
+        "a": "เพราะในชุดทดสอบ 40 คะแนนหลังอาจมีสายเพื่อนยาวเกือบ N = 2×10⁵ คน ถ้าเขียน recursive DFS ความลึก call stack จะถึง 2×10⁵ ชั้นและเสี่ยง Stack Overflow บนระบบตรวจ การใช้ vector บน heap จึงปลอดภัยกว่ามากครับ",
+        "tip": "ข้อนี้ตรงกับหัวข้อ 'ข้อควรระวัง' ในโจทย์ PDF 04A เป๊ะเลย!"
+      },
+      {
+        "q": "ทำไมต้องตั้ง visited[v] = 1 ทันที 'ก่อน' push ลง st แทนตั้งตอน pop?",
+        "a": "เพื่อป้องกันโหนดเดียวกันถูก push เข้า stack ซ้ำหลายครั้งจากเพื่อนบ้านหลายตัวครับ ช่วยกันทั้ง (1) cur_size นับเกิน (2) stack โตเกิน N จนเสียประสิทธิภาพ/memory และ (3) กรณีกราฟแน่นจะไม่พุ่งเป็น O(M) ใน st",
+        "tip": "จำตัวอย่างรูปเพชร 1-2, 1-3, 2-4, 3-4 ไว้ยกให้ดู!"
+      },
+      {
+        "q": "ทำไม st.reserve(n) ถึงสำคัญ และใช้ st เดิมซ้ำข้ามกลุ่มได้ยังไง?",
+        "a": "reserve(n) จอง memory ล่วงหน้าทีเดียว (~0.8 MB) ไม่ต้องขยายและ copy array ซ้ำๆ ตอน push และสามารถใช้ st เดิมซ้ำได้เพราะแต่ละรอบ while จบก็ต่อเมื่อ st.empty() เป็นจริง (ว่างเกลี้ยงแล้วทุกครั้ง) ครับ"
+      },
+      {
+        "q": "ทำไมประกาศ visited เป็น vector<char> แทน vector<bool>?",
+        "a": "เพราะใน C++ std::vector<bool> เป็น specialization แบบ bit-packing ทำให้เข้าถึงแต่ละช่องช้ากว่านิดหน่อยและใช้ reference แบบ bool& ไม่ได้ ส่วน vector<char> ใช้ 1 byte ต่อโหนด (2×10⁵ คนแค่ ~0.2 MB) และเร็วเรียบง่ายครับ"
+      },
+      {
+        "q": "เวลาทำงานของลูป while ซ้อนอยู่ในลูป for 1..N ทำไมถึงเป็น O(N + M) ไม่ใช่ O(N·(N + M))?",
+        "a": "ดูแบบรวมตลอดโปรแกรม (Amortized/Aggregate) ครับ: เพราะทุกโหนดมี visited[v] ที่เปลี่ยนจาก 0 เป็น 1 ได้ครั้งเดียว จึงถูก push และ pop รวมทั้งโปรแกรมแค่ N ครั้ง และลูป for (int v : adj[u]) จะทำงานแค่ครั้งเดียวต่อโหนด u จึงเดินครบทุกเส้นเชื่อมรวมแค่ 2M ครั้ง ⇒ O(N + M) ครับ",
+        "tip": "คำถามคลาสสิกมาก! อธิบายให้ชัดว่าแต่ละ node/edge โดนเข้าแค่ 1–2 ครั้งตลอดทั้งโปรแกรม"
+      },
+      {
+        "q": "ถ้า M = 0 (ไม่มีใครเป็นเพื่อนกันเลย) โค้ดตอบอะไร?",
+        "a": "ตอบ N 1 ครับ เพราะลูป i = 1..N จะไม่เคยข้ามใคร ทำให้ groups++ ทุกครั้งได้ groups = N และแต่ละกลุ่มมี cur_size = 1 ทำให้ max_size = 1 ถูกต้องตามโจทย์ครับ"
+      },
+      {
+        "q": "โค้ด 4a.cpp ใช้ได้กับ 'กราฟมีทิศทาง (ส่งข่าวทางเดียว)' ไหม?",
+        "a": "ไม่ได้ครับ! เพราะโจทย์นั้นจะกลายเป็น Strongly Connected Components (SCC) ต้องใช้ Tarjan หรือ Kosaraju Algorithm แทนการหา Connected Components ธรรมดา"
+      },
+      {
+        "q": "มีจุดเล็กๆ อะไรใน 4a.cpp ที่ปรับให้ดีขึ้นได้?",
+        "a": "จุดเดียวคือยังไม่ได้ใส่ Fast I/O (ios_base::sync_with_stdio(false); cin.tie(NULL);) ครับ เมื่อ M = 2×10⁵ จะอ่านเลขถึง 4×10⁵ ตัว ถ้าใส่จะอ่านเร็วขึ้นหลายเท่า (เหมือนใน 4b.cpp และ 4c.cpp) และถ้าอยากลด memory ของ adj ลงอีกก็ใช้ DSU แทนได้ครับ"
+      }
+    ]
+  },
+  {
+    "id": "w4-maze",
+    "week": 4,
+    "codeLabel": "04B",
+    "file": "4b.cpp",
+    "title": "หนีออกจากเขาวงกต (BFS Shortest Path)",
+    "subtitle": "หาทางออก E ที่ใกล้สุดจาก S พร้อมเส้นทาง U/D/L/R ด้วย BFS + parent_dir ขนาด 1 byte/ช่อง",
+    "algoTag": "Grid BFS + Path Backtrack",
+    "timeComplexity": "O(R · C)",
+    "spaceComplexity": "O(R · C)",
+    "fastIO": true,
+    "longLongStatus": "ok",
+    "riskLevel": "ต่ำ (คะแนนเต็ม)",
+    "keywords": [
+      "bfs",
+      "maze",
+      "shortest path",
+      "grid",
+      "parent_dir",
+      "queue",
+      "reverse",
+      "backtrack",
+      "multiple exits",
+      "unweighted",
+      "fast IO",
+      "U D L R",
+      "null char",
+      "dfs"
+    ],
+    "summary": "ใช้ BFS เริ่มจากจุดเริ่มต้น S บนตาราง R×C โดยใช้ตาราง vector<string> parent_dir (1 byte/ช่อง) ทำ 2 หน้าที่พร้อมกัน: เช็ก visited (0 = ยังไม่เคยไป) และเก็บทิศทางที่ก้าวเข้ามา ('U','D','L','R' หรือ 'S' เป็นจุดหยุด) เมื่อดึงช่อง 'E' ออกจากคิวได้ครั้งแรก จะการันตีสั้นที่สุดทันที แล้วเดินย้อนจาก E กลับ S ก่อน reverse!",
+    "elevatorPitch": "ข้อนี้ต้องหาเส้นทางที่สั้นที่สุดจาก S ไปยังทางออก E ช่องใดก็ได้พร้อมพิมพ์ลำดับทิศ U/D/L/R เนื่องจากทุกก้าวมีต้นทุนเท่ากัน (1 ก้าว) ผมจึงใช้ BFS ด้วยคิว FIFO ซึ่งการันตีว่าช่อง 'E' ช่องแรกที่ pop ออกจากคิวได้จะมีระยะสั้นที่สุดเสมอแม้มีหลายทางออกครับ จุดเด่นคือผมใช้ parent_dir แบบ vector<string> เก็บทิศทางที่เดินเข้ามาแทนทั้ง visited และ parent ในตารางเดียว ใช้แรมแค่ ~1 MB สำหรับ 1000×1000 แล้วเดินย้อนจาก E กลับ S ก่อน reverse เวลาทำงาน O(R·C) ครับ",
+    "fourQ": {
+      "correct": "1) BFS บนกราฟไร้น้ำหนัก (ทุกก้าว = 1) จะดึงโหนดออกจากคิวตามลำดับระยะทางไม่ลดลงเสมอ (0, 1, 2, ...) ดังนั้น 'E' ช่องแรกที่ถูก pop จึงเป็นทางออกที่ใกล้ S ที่สุดแน่นอน  2) parent_dir[nr][nc] ถูกกำหนดค่าก่อน push เพียงครั้งเดียว จึงสร้าง shortest-path tree กลับไปยัง S เสมอ  3) การเดินย้อนตามทิศตรงข้าม (U→cr++, D→cr--, L→cc++, R→cc--) จะย้อนกลับไปถึง S แล้ว reverse ได้เส้นทางเดินจริงที่ถูกต้อง 100%",
+      "complexity": "อ่านกราฟ R×C ใช้ O(R·C) แต่ละช่อง (≤ 10⁶ ช่อง) ถูก push/pop จากคิวไม่เกิน 1 ครั้ง และตรวจเพื่อนบ้าน 4 ทิศต่อช่อง การย้อนเส้นทางยาวไม่เกิน R·C - 1 ก้าว รวมทั้งหมด O(R·C) เวลาและหน่วยความจำ (~2 MB สำหรับ grid + parent_dir + คิวอีกไม่กี่ MB << 256 MB)",
+      "counterexample": "1) ใช้ DFS หาทางออก → อาจเดินอ้อมไปเจอทางออก E แรกที่แถว 1 ด้วยระยะ 6 ก้าว (RRDRRU) แทนทางออกล่างที่แค่ 4 ก้าว (DDDR) หรือ backtracking นานจน TLE บนกริดโล่ง!  2) มาร์ก visited/parent_dir ตอน 'pop' แทนตอน 'push' → กริดโล่ง 1000×1000 ช่องเดียวถูก push ซ้ำจาก 4 ทิศ ทำให้คิวบวมและ TLE/MLE!  3) เดินย้อนโดย 'ไม่กลับเครื่องหมาย' (เช่น U ไป cr-- แทน cr++) หรือ 'ลืม reverse' → พิมพ์ทางเดินกลับด้าน/หลุดขอบ!",
+      "whatIf": "ถ้าทางเดินมีน้ำหนักต่างกัน (เช่น โคลน = 2 ก้าว) → BFS ธรรมดาพัง! ต้องใช้ 0-1 BFS (deque) หรือ Dijkstra! | ถ้ามีไฟ/น้ำลามพร้อมกัน → ทำ multi-source BFS ของไฟก่อน แล้วให้ BFS ผู้เล่นเช็ก t+1 < fire[nr][nc]! | ถ้าทุบกำแพงได้ไม่เกิน K ครั้ง → เพิ่มมิติ state เป็น (r, c, used_k)! | ถ้าต้องการพิมพ์แผนที่เส้นทางด้วย '*' → เดินย้อนแล้วทับ grid[cr][cc] = '*'!"
+    },
+    "lineNotes": [
+      {
+        "lines": [
+          10,
+          11
+        ],
+        "kind": "key",
+        "tag": "Fast I/O",
+        "title": "ios_base::sync_with_stdio(false); cin.tie(NULL);",
+        "body": "ดีมาก! เพราะ R, C ≤ 1000 มีตัวอักษรถึง 10⁶ ตัว (และผลลัพธ์ path ยาวได้เกือบ 10⁶ ตัวอักษร) การปิด sync ช่วยให้อ่าน/พิมพ์ผ่านสบายๆ ใน 1 วินาที",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          19,
+          27
+        ],
+        "kind": "info",
+        "tag": "หาจุดเริ่ม S",
+        "title": "อ่านตาราง grid และจำตำแหน่ง (sr, sc)",
+        "body": "ใช้ cin >> grid[i] ได้เพราะแต่ละแถวมีแต่ '.', '#', 'S', 'E' ไม่มีช่องว่าง โจทย์รับประกันมี 'S' พอดีหนึ่งช่อง จึงเจอ (sr, sc) แน่นอน",
+        "o": "O(R·C)"
+      },
+      {
+        "lines": [
+          29,
+          31
+        ],
+        "kind": "info",
+        "tag": "ตาราง 4 ทิศ",
+        "title": "dr, dc, dir_ch จับคู่ U / D / L / R",
+        "body": "i=0: (-1, 0) = 'U' (แถวลด=ขึ้น), i=1: (+1, 0) = 'D' (แถวเพิ่ม=ลง), i=2: (0, -1) = 'L' (ซ้าย), i=3: (0, +1) = 'R' (ขวา) — ลำดับนี้จะกำหนดว่าถ้ามีหลายเส้นสั้นเท่ากัน จะเจอเส้นไหนก่อน (โจทย์ยอมรับเส้นใดก็ได้)",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          33
+        ],
+        "kind": "key",
+        "tag": "ทริคประหยัดแรม!",
+        "title": "parent_dir(r, string(c, 0)) — ใช้ 1 byte/ช่อง!",
+        "body": "ออกแบบได้ฉลาดมาก! ค่า 0 ('\\0' ไม่ใช่ตัวอักษร '0'!) แทนยังไม่เคยเยี่ยม, 'S' แทนจุดเริ่มต้น (sentinel), และ 'U'/'D'/'L'/'R' แทนทิศที่เดินเข้ามาจากช่องพ่อ ใช้แค่ ~1 MB สำหรับ 1000×1000 (ประหยัดกว่าเก็บ visited + dist + pair<int,int> parent ที่กิน ~13 MB) และปลอดภัยเพราะใช้ std::string อ้างด้วย index ไม่ได้ใช้เป็น C-string!",
+        "o": "1 MB / 10⁶ ช่อง"
+      },
+      {
+        "lines": [
+          36,
+          37
+        ],
+        "kind": "key",
+        "tag": "ตั้งจุดเริ่ม",
+        "title": "parent_dir[sr][sc] = 'S'; q.push({sr, sc});",
+        "body": "มาร์กจุดเริ่มต้นเป็น 'S' ก่อน push เพื่อให้: (1) BFS ไม่เดินย้อนกลับมาทับช่อง S ซ้ำ (2) ตอนเดินย้อนจาก E จะรู้ว่าต้องหยุดเมื่อเจอ 'S' พอดี!",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          46,
+          50
+        ],
+        "kind": "key",
+        "tag": "หยุดทันที!",
+        "title": "if (grid[cr][cc] == 'E') { er = cr; ec = cc; break; }",
+        "body": "เพราะคิว BFS เรียงช่องตามระยะทางจากน้อยไปมากเสมอ ช่อง 'E' ช่องแรกที่ pop ออกมาจึงการันตีว่าเป็นทางออกที่ใกล้ที่สุดในบรรดาทางออกทั้งหมด! ไม่ต้องวิ่งหา E ทุกช่องแล้วค่อยเอา min!",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          56,
+          59
+        ],
+        "kind": "key",
+        "tag": "เช็ก 5 เงื่อนไข",
+        "title": "ขอบตาราง + ไม่ใช่ '#' + ยังไม่เยี่ยม (== 0)",
+        "body": "ตรวจ bounds ก่อนอ่าน grid[nr][nc] (short-circuit && กัน out-of-bounds!) และกำหนด parent_dir[nr][nc] = dir_ch[i] ทันที 'ก่อน' q.push({nr, nc}) เพื่อไม่ให้ช่องเดิมเข้าคิวซ้ำหลายครั้ง (กัน TLE/MLE!)",
+        "o": "O(1) / ทิศ"
+      },
+      {
+        "lines": [
+          63,
+          66
+        ],
+        "kind": "info",
+        "tag": "ไม่มีทางออก",
+        "title": "if (er == -1) { cout << -1 << \"\\n\"; return 0; }",
+        "body": "ถ้าคิวจนว่างแล้วยังไม่เคย pop ช่อง 'E' เลย แปลว่าทุกทางออกถูกกำแพงปิดล้อม ตอบ -1 บรรทัดเดียวตามโจทย์",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          68,
+          77
+        ],
+        "kind": "key",
+        "tag": "ย้อนทิศตรงข้าม!",
+        "title": "while (parent_dir[cr][cc] != 'S') ย้อนกลับหาพ่อ",
+        "body": "ระวังเครื่องหมายให้ดี! parent_dir เก็บทิศ 'จากพ่อ → ลูก' ดังนั้นเวลาย้อนกลับ 'จากลูก → พ่อ' ต้องสลับเครื่องหมาย: ถ้าเข้ามาด้วย 'U' (ขึ้น) แปลว่าพ่ออยู่ด้านล่าง (cr++), 'D'→cr--, 'L'→cc++, 'R'→cc--!",
+        "o": "O(L)"
+      },
+      {
+        "lines": [
+          79,
+          80
+        ],
+        "kind": "key",
+        "tag": "Reverse ก่อนพิมพ์",
+        "title": "reverse(path.begin(), path.end());",
+        "body": "เพราะตอนย้อนเรา push ก้าวสุดท้าย (เข้า E) ก่อน ก้าวแรก (ออกจาก S) จึงอยู่ท้ายสุด ต้อง reverse ให้กลับมาเรียงจาก S → E ก่อนพิมพ์ และใช้ path.size() เป็น L ได้เลย (ระยะทาง = จำนวนก้าว = ความยาวสตริง!)",
+        "o": "O(L)"
+      }
+    ],
+    "proof": {
+      "informal": "นึกภาพว่าเราราดน้ำออกจากจุด S พร้อมกันทุกทิศ น้ำจะไหลไปได้ทีละ 1 ช่องต่อวินาที (คิว FIFO = ชั้นระยะ 0, 1, 2, ...) วินาทีแรกที่น้ำไปแตะทางออก E ช่องใดช่องหนึ่ง ไม่มีทางที่น้ำสายอื่นจะไปถึง E ช่องอื่นได้เร็วกว่านั้น! และทุกช่องที่น้ำไหลเข้าไปครั้งแรก เราปักลูกศรไว้ว่า 'น้ำไหลมาจากทิศไหน' พอเดินย้อนลูกศรจาก E กลับ S แล้วกลับลำดับก็จะได้ทางเดินที่สั้นที่สุดเป๊ะ!",
+      "formal": "Queue Monotonicity Invariant: ให้ d(v) คือระยะทางสั้นสุดจาก S ไป v (ทุกขอบน้ำหนัก = 1)\nณ ทุกขณะ ระยะ d ของโหนดในคิว q เรียงไม่ลดลงและต่างกันไม่เกิน 1 (มีแค่ค่า k และ k+1) ดังนั้นเมื่อ pop (cr, cc) ที่มี d = k ครั้งแรก จะไม่เหลือโหนดใดที่มี d < k ในคิว และทุกช่องที่เข้าถึงได้ด้วย < k ก้าวถูก pop ไปแล้ว\n⇒ ช่อง 'E' แรกที่ถูก pop มีระยะ k = min_{e ∈ E} dist(S, e) เสมอ!\nและ parent_dir ตั้งค่าครั้งแรกที่ช่องถูกค้นพบโดยโหนดระยะ d-1 ⇒ การเดินย้อนลดระยะลงทีละ 1 เสมอจนถึง S (ระยะ 0) ไม่มีทางวนลูป!",
+      "breakdown": [
+        {
+          "part": "อ่านตาราง grid + หา S (บรรทัด 19–27)",
+          "time": "O(R·C)",
+          "note": "~1 MB สำหรับ R, C = 1000"
+        },
+        {
+          "part": "BFS ขณะมีคิว (บรรทัด 41–61)",
+          "time": "O(R·C)",
+          "note": "push/pop ช่องละ ≤ 1 ครั้ง × 4 ทิศ"
+        },
+        {
+          "part": "Backtrack + reverse (บรรทัด 70–79)",
+          "time": "O(L) ≤ O(R·C)",
+          "note": "L = ความยาวทางสั้นสุด (< R·C)"
+        },
+        {
+          "part": "Memory รวมทั้งหมด",
+          "time": "O(R·C)",
+          "note": "grid 1 MB + parent_dir 1 MB + queue/path ไม่กี่ MB << 256 MB"
+        }
+      ]
+    },
+    "counterexamples": [
+      {
+        "title": "ใช้ DFS แทน BFS (เดินลึกจนเจอ E แล้วหยุด)",
+        "input": "4 5\nS..#E\n.#...\n.#.#.\n.E.#.   (ตัวอย่างที่ 1 จาก PDF)",
+        "badLabel": "DFS (เช่นลองขวา R ก่อนลง D)",
+        "badResult": "วิ่งไปทางขวาอ้อมกำแพงถึง E แถวแรก ได้ RRDRRU (6 ก้าว) → WA! ต้องได้ 4 ก้าว!",
+        "goodLabel": "4b.cpp (BFS)",
+        "goodResult": "ขยายเป็นวงทีละก้าว เจอ E ล่างก่อนที่ระยะ 4 → ตอบ 4 / DDDR!"
+      },
+      {
+        "title": "กำหนด parent_dir / visited ตอน 'pop' แทนตอน 'push'",
+        "input": "กริดโล่ง '.' ทั้งหมด ขนาด 1000 × 1000\nS มุมซ้ายบน, E มุมขวาล่าง",
+        "badLabel": "เช็ก visited ตอน pop แล้วค่อย push/mark",
+        "badResult": "แต่ละช่องถูกเพื่อนบ้าน 2–4 ช่อง push ซ้ำเข้าคิวจนคิวขยายระดับหลายล้านตัว → TLE / MLE และ parent อาจโดนเขียนทับ!",
+        "goodLabel": "4b.cpp (มาร์กตอน push)",
+        "goodResult": "ทุกช่องเข้าคิวครั้งเดียวเป๊ะ (< 10⁶ push) → เร็วมาก!"
+      },
+      {
+        "title": "เขียน string(c, '0') แทน string(c, 0) หรือไม่เช็กขอบก่อน grid[nr][nc]",
+        "input": "แถวแรก S..#E เมื่อลองทิศ 'U' (nr = -1)",
+        "badLabel": "grid[nr][nc] != '#' && nr >= 0",
+        "badResult": "อ่าน grid[-1][0] ก่อนเช็ก nr >= 0 → Out-of-Bounds / Segfault! (และถ้า init ด้วย '0' แล้วเช็ก == 0 จะไม่เดินเลย!)",
+        "goodLabel": "4b.cpp",
+        "goodResult": "เช็ก nr >= 0 && nr < r && nc >= 0 && nc < c ก่อนเสมอ และ init ด้วย 0 ('\\0') ตรงกับเงื่อนไข == 0!"
+      },
+      {
+        "title": "ลืมสลับเครื่องหมายตอน backtrack หรือลืม reverse()",
+        "input": "4 5 ตัวอย่างที่ 1 (ทางจริง DDDR)",
+        "badLabel": "ไม่ reverse() / หรือสลับ 'U' เป็น cr--",
+        "badResult": "ถ้าไม่ reverse จะพิมพ์ RDDD (เดินชนกำแพง!) ถ้าไม่กลับเครื่องหมายตอนย้อนจะวนหลุดขอบตาราง!",
+        "goodLabel": "4b.cpp",
+        "goodResult": "ย้อนจาก E→S ได้ RDDD แล้ว reverse() → DDDR ถูกต้อง 100%!"
+      }
+    ],
+    "whatIf": [
+      {
+        "q": "ถ้าโจทย์บอกว่าเดินผ่าน 'โคลน (~)' ใช้ 2 ก้าว และ '.' ใช้ 1 ก้าว (มีน้ำหนักต่างกัน)?",
+        "a": "BFS ธรรมดาจะพังทันที! เพราะช่องที่ pop ก่อนอาจไม่ได้มีต้นทุนน้อยสุด ต้องเปลี่ยนเป็น Dijkstra (priority_queue + dist[]) เวลา O(RC log(RC)) หรือถ้ามีแค่น้ำหนัก 0 กับ 1 ใช้ 0-1 BFS (deque) ได้ O(RC)!"
+      },
+      {
+        "q": "ถ้ามีกำแพง '#' ที่อนุญาตให้ 'ทุบได้ไม่เกิน K ก้อน'?",
+        "a": "เพิ่มมิติ state เป็น (r, c, broken) แล้วทำ BFS บนตาราง 3 มิติ dist[r][c][k] ถ้าเดินเข้า '.' ใช้ broken เท่าเดิม ถ้าเดินเข้า '#' และ broken < K ไปที่ (nr, nc, broken + 1) เวลา O(R·C·K)!"
+      },
+      {
+        "q": "ถ้าโจทย์บังคับให้หาทางออกที่ 'ชื่อเส้นทางน้อยสุดตามพจนานุกรม (Lexicographically smallest)'?",
+        "a": "ต้องระวัง! การแค่เรียง dir_ch เป็น {'D','L','R','U'} ช่วยไม่ได้ทุกกรณีเมื่อมีหลายเส้นสั้นเท่ากันมาบรรจบกันแล้วแยกต่อ วิธีที่ชัวร์ 100% คือ BFS ย้อนจากทุก E เพื่อหา dist[r][c] ไปยัง E ที่ใกล้สุด แล้วค่อยเดิน greedy จาก S ตามลำดับ D < L < R < U โดยเลือกเฉพาะช่องที่ dist[nr][nc] == dist[cr][cc] - 1!"
+      },
+      {
+        "q": "ถ้าโจทย์เปลี่ยนเป็น 'ไม่ต้องพิมพ์เส้นทาง พิมพ์แค่ระยะสั้นสุด'?",
+        "a": "เปลี่ยน parent_dir เป็น dist[r][c] (init -1) แล้วตั้ง dist[nr][nc] = dist[cr][cc] + 1 ลบส่วน backtrack และ reverse ทิ้งได้เลย"
+      },
+      {
+        "q": "ถ้าโจทย์ให้ 'เริ่มพร้อมกันหลายจุด S' เพื่อหาคู่ (S, E) ที่ใกล้สุด?",
+        "a": "Multi-Source BFS! แค่ push ทุกช่องที่ grid[i][j] == 'S' ลงคิว q พร้อมตั้ง parent_dir[i][j] = 'S' ตั้งแต่ก่อนเข้า while loop (โค้ดที่เหลือไม่ต้องแก้เลย!)"
+      },
+      {
+        "q": "ถ้ามี 'ไม่เอา parent_dir แต่เก็บ dist[][] กับเช็กย้อน 4 ทิศ' จะต่างยังไง?",
+        "a": "ทำได้เหมือนกันครับ แต่กิน RAM เพิ่ม (int 4 bytes = 4 MB) และตอนย้อนต้องวนเช็ก 4 ทิศทุกก้าว ส่วน parent_dir แบบ 4b.cpp ใช้แค่ 1 byte/ช่อง (~1 MB) และย้อน O(1) ต่อก้าว!"
+      }
+    ],
+    "qa": [
+      {
+        "q": "ทำไมใช้ BFS ถึงการันตีว่าเจอทางออกที่สั้นที่สุด แต่ DFS ไม่การันตี?",
+        "a": "เพราะ BFS ใช้คิว FIFO ขยายช่องตามระยะทางทีละชั้น (0, 1, 2, ...) เมื่อทุกก้าวมีต้นทุนเท่ากัน (1 ก้าว) ช่อง 'E' ช่องแรกที่ pop ออกมาจึงมีระยะน้อยที่สุดเสมอ ส่วน DFS จะพุ่งลงไปลึกทางหนึ่งก่อน อาจไปเจอทางออกที่อ้อมกว่าได้ (เช่น RRDRRU = 6 ก้าว แทน DDDR = 4 ก้าว) ครับ",
+        "tip": "ยกตัวอย่างที่ 1 ของ PDF (6 ก้าว vs 4 ก้าว) จะชัดเจนมาก!"
+      },
+      {
+        "q": "ถ้ามีทางออก 'E' หลายช่องในเขาวงกต ต้องรัน BFS หลายรอบไหม?",
+        "a": "ไม่ต้องเลยครับ! รัน BFS จาก 'S' รอบเดียวแล้วหยุด (break) ทันทีที่ pop เจอ 'E' ช่องแรก ก็จะได้ทางออกที่ใกล้ที่สุดในบรรดา 'E' ทุกช่องแล้วครับ",
+        "tip": "ถ้าสลับกันเป็น 'หลาย S, หนึ่ง E' ก็ใช้ Multi-source BFS รอบเดียวเหมือนกัน!"
+      },
+      {
+        "q": "ทำไมต้องใช้ parent_dir = vector<string>(r, string(c, 0)) ไม่ใช้ vector<vector<pair<int,int>>>?",
+        "a": "เพื่อประหยัด RAM และเก็บทั้ง visited + parent ไว้ในที่เดียวครับ! แค่ 1 byte/ช่อง (~1 MB สำหรับ 1000×1000) และเก็บทิศทาง 'U','D','L','R' ไว้เลย ทำให้ไม่ต้องคำนวณ r - pr, c - pc ตอน backtrack ส่วนค่า 0 ('\\0') ไม่ชนกับตัวอักษรใดเลยครับ"
+      },
+      {
+        "q": "ใช้ '\\0' (0) ใน std::string จะทำให้สตริงถูกตัดจบไหม?",
+        "a": "ไม่ครับ! std::string เก็บ length แยกไว้ต่างหาก ไม่เหมือน C-string (char*) ดังนั้นตราบใดที่เราเข้าถึงด้วย index parent_dir[r][c] และไม่เอาไปพิมพ์หรือส่งให้ฟังก์ชัน C-string (strlen/printf %s) ก็ปลอดภัย 100% ครับ"
+      },
+      {
+        "q": "ทำไมตอน backtrack ถ้า d == 'U' ถึงต้องทำ cr++ (ไม่ใช่ cr--)?",
+        "a": "เพราะ parent_dir[cr][cc] เก็บทิศ 'จากช่องก่อนหน้า → เข้ามาช่องนี้' ดังนั้นถ้าก้าวเข้ามาด้วยการเดินขึ้น ('U' คือ row - 1) เวลาถอยกลับไปหาช่องก่อนหน้าจึงต้องเดินลง ('cr++') และตอนจบค่อย reverse ทั้งสตริงครับ!"
+      },
+      {
+        "q": "ทำไมต้องเช็ก parent_dir[nr][nc] == 0 และกำหนดค่า 'ก่อน' q.push({nr, nc})?",
+        "a": "เพื่อไม่ให้ช่องเดิมถูกเพื่อนบ้านหลายช่อง push เข้าคิวซ้ำครับ ถ้าไปมาร์กตอน pop บนกริดโล่ง 1000×1000 คิวจะบวมหนักจนอาจ TLE หรือ MLE และ parent_dir ของช่องนั้นอาจโดนทับได้ครับ"
+      },
+      {
+        "q": "ถ้าเขาวงกตไม่มีทางออกเลย โค้ดจัดการยังไง?",
+        "a": "เมื่อ BFS วิ่งครบทุกช่องที่เดินถึงจาก S แล้วคิว q จะว่างโดยที่ er, ec ยังคงเป็น -1 จากนั้นบรรทัด 63 จะพิมพ์ -1 แล้ว return 0 ทันทีครับ"
+      },
+      {
+        "q": "ถ้า R = C = 1000 และทางออกเป็นเขาวงกตงูเลื้อย (snake) ความยาว path สูงสุดและ RAM เป็นเท่าไร?",
+        "a": "path ยาวไม่เกิน ~500,000–1,000,000 ก้าว (ยังพอดี int และ ~1 MB) grid 1 MB + parent_dir 1 MB + queue ไม่กี่ MB รวมทั้งหมดไม่กี่ MB ต่ำกว่างบ 256 MB มหาศาล และทำงานใน O(R·C) ≈ 4×10⁶ ops ผ่าน 1 วินาทีสบายครับ!"
+      }
+    ]
+  },
+  {
+    "id": "w4-teams",
+    "week": 4,
+    "codeLabel": "04C",
+    "file": "4c.cpp",
+    "title": "แบ่งสีกีฬา (Bipartite + Odd Cycle)",
+    "subtitle": "ระบาย 2 สีด้วย BFS ครบทุก component และดึง 'วงคี่อย่างง่าย (Odd Cycle)' ผ่าน LCA เมื่อเจอข้อขัดแย้ง!",
+    "algoTag": "BFS 2-Coloring + LCA Cycle",
+    "timeComplexity": "O(N + M)",
+    "spaceComplexity": "O(N + M)",
+    "fastIO": true,
+    "longLongStatus": "ok",
+    "riskLevel": "ต่ำ (คะแนนเต็ม)",
+    "keywords": [
+      "bipartite",
+      "2-coloring",
+      "two coloring",
+      "odd cycle",
+      "bfs",
+      "lca",
+      "color[u] ^ 1",
+      "xor",
+      "disconnected",
+      "parent",
+      "depth",
+      "simple cycle",
+      "stack overflow",
+      "certificate",
+      "shortest odd cycle",
+      "fast IO"
+    ],
+    "summary": "ตรวจว่ากราฟเป็น Bipartite หรือไม่ โดยทำ BFS ระบาย 2 สี (0='A', 1='B') ครบทุก Connected Component ด้วยลูป 1..N (กันพลาดกราฟขาดตอน และไม่ใช้ recursion กัน Stack Overflow) เมื่อพบคู่ปรับที่สีเดียวกัน (color[v] == color[u]) จะเดินย้อน parent[] จาก u และ v ขึ้นไปหา LCA ในต้นไม้ BFS เพื่อประกอบ 'วงคี่แบบไม่ซ้ำจุด' (ความยาว k คี่ ≥ 3) แล้วพิมพ์ NO ทันที!",
+    "elevatorPitch": "ข้อนี้คือการตรวจว่ากราฟเป็น Bipartite หรือไม่ พร้อมต้องแสดงหลักฐานเป็นวงคี่ถ้าแบ่งไม่ได้ครับ ผมใช้ BFS แบบไม่ recursive (กัน Stack Overflow) วนครบทุก Connected Component 1..N โดยระบายสีเพื่อนบ้านเป็น color[u] ^ 1 และเก็บ parent[] กับ depth[] ไว้ ถ้าผ่านหมดก็พิมพ์ YES พร้อมสี A/B แต่ถ้าเจอเส้นเชื่อม (u, v) ที่สีเหมือนกันปุ๊บ แปลว่าเจอวงคี่แน่นอน ผมเลยเดิน u และ v ย้อนตาม parent ขึ้นไปชนกันที่ LCA แล้วต่อ path_u กับ reverse(path_v) จะได้วงคี่อย่างง่ายที่ไม่มีจุดซ้ำเป๊ะในเวลา O(N + M) ครับ",
+    "fourQ": {
+      "correct": "1) ทฤษฎีบท: กราฟเป็น Bipartite ⇔ ไม่มีวงความยาวคี่ (odd cycle)  2) BFS ระบายสีสลับกันทุกรอบขอบในต้นไม้ (parity ของ depth) เมื่อเจอเส้นเชื่อม (u, v) ที่ color[u] == color[v] แปลว่า depth[u] ≡ depth[v] (mod 2)  3) เมื่อเดินขึ้นไปถึง LCA(u, v) จะได้สองทางที่ไม่ซ้อนทับกัน (ยกเว้นจุด LCA) ความยาววงจึงเท่ากับ (depth[u] - depth[lca]) + (depth[v] - depth[lca]) + 1 ซึ่งเป็นเลขคี่เสมอ, ≥ 3 (เพราะไม่มี self-loop/ขอบซ้ำ), และไม่ซ้ำจุดเพราะหยุดที่ LCA!",
+      "complexity": "อ่านกราฟ O(N + M) ลูป BFS ข้ามทุก component เยี่ยมแต่ละโหนด 1 ครั้งและตรวจขอบรวม 2M ครั้ง = O(N + M) ส่วนขั้นตอนดึงวงคี่ (ถ้ามี) ทำงานแค่ครั้งเดียวก่อน return 0 โดยเดินขึ้นตาม parent ≤ N ก้าว และ reverse ใช้ O(k) ≤ O(N) รวมทั้งหมด O(N + M) เวลาและหน่วยความจำ",
+      "counterexample": "1) ไม่วนลูปนอก 1..N (เริ่ม BFS แค่โหนด 1) → พลาดวงคี่ที่อยู่คนละ component! (เช่น 1-2-3-4-1 กับ 5-6-7-5 ดันตอบ YES แถม 5..7 ไม่โดนระบายสี!)  2) เดินย้อนขึ้นถึง 'ราก' แทนหยุดที่ 'LCA' → จุดตั้งแต่ LCA ถึงรากจะโผล่ซ้ำ 2 รอบในวง! (ผิดเงื่อนไขไม่ซ้ำกัน!)  3) Recursive DFS → สายคู่ปรับยาว 2×10⁵ อาจ Stack Overflow!  4) ไม่ reverse(path_v) → ลำดับรอบวงกระโดดข้ามเส้นเชื่อม!",
+      "whatIf": "ถ้าเปลี่ยนจาก BFS เป็น Iterative DFS → ส่วนดึงวงคี่ยังใช้ได้เลย! (เพราะโค้ดเขียน while depth[a] > depth[b] เผื่อไว้แล้ว!) | ถ้าถาม 'วงคี่ที่สั้นที่สุด' → BFS รอบเดียวไม่การันตี! (เช่น 5-cycle ใกล้รากกว่า 3-cycle!) ต้องทำ BFS จากทุกโหนด O(N(N+M))! | ถ้าต้องแบ่งเป็น 3 สี → ปัญหาเปลี่ยนเป็น NP-complete (3-Coloring)!"
+    },
+    "lineNotes": [
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "kind": "key",
+        "tag": "Fast I/O",
+        "title": "ios_base::sync_with_stdio(false); cin.tie(NULL);",
+        "body": "เยี่ยมมาก! ใส่ Fast I/O พร้อมรองรับ N, M ≤ 2×10⁵ และพิมพ์สตริง/ลำดับวงสูงสุด 2×10⁵ ตัวได้ทัน 1 วินาทีสบายๆ",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          23,
+          26
+        ],
+        "kind": "info",
+        "tag": "State ครบชุด",
+        "title": "color(-1), parent(0), depth(0), queue<int> q",
+        "body": "color ใช้ -1 = ยังไม่ระบาย, 0 = สีฟ้า (A), 1 = สีชมพู (B) — ส่วน parent และ depth เก็บโครงสร้างต้นไม้ BFS เพื่อใช้ดึงวงคี่อย่างง่ายเมื่อเจอความขัดแย้ง ใช้แรมรวมแค่ ~2.4 MB (<< 256 MB)",
+        "o": "Space O(N)"
+      },
+      {
+        "lines": [
+          28,
+          34
+        ],
+        "kind": "key",
+        "tag": "กันกราฟขาดตอน!",
+        "title": "วน i = 1..N และใช้ BFS (ไม่ใช้ recursion)",
+        "body": "แก้ 2 ข้อควรระวังของ PDF ในทีเดียว! (1) กราฟอาจไม่เชื่อมโยงกัน (วงคี่อาจไปซ่อนอยู่ component ที่ 2 หรือมีคนโดดเดี่ยว) จึงต้องเริ่ม BFS ใหม่ทุกครั้งที่ color[i] == -1 (2) ใช้ queue แทน DFS recursive จึงไม่มีทาง Stack Overflow บนสายยาว 2×10⁵!",
+        "o": "O(N)"
+      },
+      {
+        "lines": [
+          41,
+          45
+        ],
+        "kind": "key",
+        "tag": "สลับสีด้วย XOR",
+        "title": "color[v] = color[u] ^ 1;",
+        "body": "0 ^ 1 = 1 และ 1 ^ 1 = 0 สลับสีฟ้า↔ชมพูสะอาดมาก! พร้อมบันทึก parent[v] = u และ depth[v] = depth[u] + 1 ซึ่งทำให้ color[x] เท่ากับ depth[x] % 2 เสมอใน component นี้",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          46
+        ],
+        "kind": "key",
+        "tag": "เจอวงคี่!",
+        "title": "else if (color[v] == color[u])",
+        "body": "หมายเหตุเท่มาก: v ไม่มีทางเป็น parent[u] (เพราะพ่อมีสีตรงข้ามเสมอ!) และเพราะนี่คือ BFS จุด u, v ในกรณีขัดแย้งจะมี depth[u] == depth[v] เสมอ! (เนื่องจากขอบทุกเส้นใน BFS ต่าง depth กันไม่เกิน 1 และสีเหมือนกัน = parity เท่ากัน!) แปลว่าพบ cross edge บนชั้นเดียวกันแล้ว!",
+        "o": "O(1)"
+      },
+      {
+        "lines": [
+          50,
+          64
+        ],
+        "kind": "key",
+        "tag": "หา LCA บนต้นไม้",
+        "title": "ปรับ depth ให้เท่ากัน แล้วไต่ parent ขึ้นพร้อมกัน",
+        "body": "แม้ใน BFS จะได้ depth[a] == depth[b] เสมอ (ลูปบรรทัด 50–57 แทบไม่ทำงาน) แต่การเขียนเผื่อไว้ทำให้ตรรกะดึงวงคี่นี้ยืดหยุ่นสุดๆ — ถึงแม้สลับไปใช้ Iterative DFS (ที่ depth ต่างกันเป็นเลขคู่ใดๆ ก็ได้) โค้ดนี้ก็ยังถูก 100%! จบลูปบรรทัด 63 ตัวแปร a == b คือ LCA พอดี แล้ว push LCA เข้า path_u",
+        "o": "O(k)"
+      },
+      {
+        "lines": [
+          66,
+          69
+        ],
+        "kind": "key",
+        "tag": "ประกอบวงรอบ!",
+        "title": "reverse(path_v) แล้วต่อท้าย path_u",
+        "body": "ก่อนต่อ: path_u = [u, ..., พ่อ..., LCA] และ path_v = [v, ..., ลูกของ LCA] หลัง reverse(path_v) และต่อท้าย จะได้ [u, ..., LCA, ..., v] ซึ่งทุกคู่ติดกันเป็นเส้นเชื่อมในต้นไม้ BFS และตัวท้าย v เชื่อมกลับตัวแรก u ด้วยขอบขัดแย้ง (u, v) พอดี! และไม่มีจุดซ้ำเลย!",
+        "o": "O(k)"
+      },
+      {
+        "lines": [
+          71,
+          78
+        ],
+        "kind": "info",
+        "tag": "ตอบ NO แล้วจบ",
+        "title": "พิมพ์ NO, ความยาว k, และลำดับจุดแล้ว return 0",
+        "body": "เช็กความยาว k = path_u.size() ต้องเป็นเลขคี่ ≥ 3 เสมอ (พิสูจน์: u ≠ v, ไม่มีขอบซ้ำ, และ depth[u]+depth[v]-2·depth[lca]+1 เป็นเลขคี่) เจอวงแรกก็พิมพ์แล้ว return 0 ทันที (สังเกต: โจทย์ไม่บังคับวงที่เล็กที่สุด!)",
+        "o": "O(k)"
+      },
+      {
+        "lines": [
+          84,
+          88
+        ],
+        "kind": "info",
+        "tag": "กรณีแบ่งได้",
+        "title": "YES + พิมพ์ A/B ยาว N ตัว",
+        "body": "ถ้าวนครบทุก component 1..N โดยไม่เคยเจอขัดแย้งเลย แปลว่าทุกคู่ปรับอยู่คนละสี 100% พิมพ์ YES แล้วตามด้วย 'A' (color 0) หรือ 'B' (color 1) สำหรับนิสิต 1..N",
+        "o": "O(N)"
+      }
+    ],
+    "proof": {
+      "informal": "เราลองระบายสีนิสิตเป็น ฟ้า(A) กับ ชมพู(B) ทีละชั้นจากจุดเริ่มของแต่ละกลุ่ม (เพื่อนบ้านต้องคนละสีเสมอ) ถ้าทำจนครบทุกคนโดยไม่ทะเลาะกัน ก็จบที่ YES! แต่ถ้าวันหนึ่งเจอเส้นเชื่อม (u, v) ที่ทั้งคู่สีเดียวกัน แปลว่าจากหัวหน้ากลุ่มลงมาถึง u และ v มีความลึกเป็นคู่เหมือนกันหรือคี่เหมือนกัน พอเราเดินย้อนขึ้นไปหยุดตรง 'จุดแยกทางแรกที่ทั้งคู่เจอกัน (LCA)' ความยาวสองขารวมกันเป็นเลขคู่ พอปิดวงด้วยเส้น (u, v) อีก 1 เส้น ก็ได้วงคี่แบบไม่มีจุดซ้ำทันที!",
+      "formal": "ใน BFS tree แต่ละ component: ให้ r เป็นราก ทุกโหนด x มี color[x] = depth[x] mod 2\n• กรณีไม่ขัดแย้ง: ∀(u,v) ∈ E: color[u] ≠ color[v] ⇒ เป็น valid 2-coloring\n• กรณีขัดแย้ง (u,v) มี color[u] = color[v]:\n  1) ให้ w = LCA(u, v) จะได้ path(u→w) และ path(v→w) เป็น tree paths ที่ไม่มีจุดซ้ำและตัดกันเฉพาะที่ w\n  2) จึงได้วง C = u → ... → w → ... → v → u เป็น simple cycle แท้ (ไม่มีจุดซ้ำ)\n  3) |C| = (d[u] - d[w]) + (d[v] - d[w]) + 1 = d[u] + d[v] - 2d[w] + 1 เนื่องจาก color[u]=color[v] ⇒ d[u]≡d[v] (mod 2) ⇒ d[u]+d[v] คู่ ⇒ |C| คี่!\n  4) เนื่องจากกราฟเป็น simple graph (u≠v, ไม่มีขอบซ้ำ) และใน BFS |d[u]-d[v]|≤1 + parity เท่า ⇒ d[u]=d[v] ⇒ u≠w, v≠w ⇒ |C| ≥ 1+1+1 = 3!\n  5) Bonus: วงคี่พิสูจน์ได้ว่าแบ่ง 2 สีไม่ได้ เพราะถ้าไล่สลับสีไป k ก้าว (k คี่) ปลายทางจะสีตรงข้ามจุดเริ่ม ขัดกับขอบปิดวง!",
+      "breakdown": [
+        {
+          "part": "อ่านข้อมูล & สร้าง adj (บรรทัด 15–21)",
+          "time": "O(N + M)",
+          "note": "กราฟไม่มีทิศทาง (~7–10 MB)"
+        },
+        {
+          "part": "BFS 2-Coloring รวมทุก component (บรรทัด 28–82)",
+          "time": "O(N + M)",
+          "note": "ทุกโหนด push/pop 1 ครั้ง, ตรวจขอบ 2M ครั้ง"
+        },
+        {
+          "part": "สกัดวงคี่ผ่าน LCA (บรรทัด 47–78)",
+          "time": "O(k) ≤ O(N)",
+          "note": "ทำอย่างมาก 1 ครั้งแล้ว return 0 ทันที"
+        },
+        {
+          "part": "พิมพ์ YES/AB... หรือ NO/cycle",
+          "time": "O(N)",
+          "note": "มี Fast I/O แล้ว"
+        }
+      ]
+    },
+    "counterexamples": [
+      {
+        "title": "เริ่ม BFS แค่จากโหนด 1 (ลืมวนลูป 1..N สำหรับกราฟขาดตอน)",
+        "input": "7 7\n1 2\n2 3\n3 4\n4 1\n5 6\n6 7\n7 5",
+        "badLabel": "เริ่ม BFS ที่โหนด 1 ตัวเดียว",
+        "badResult": "component {1,2,3,4} เป็นวงคู่ (ผ่าน!) → ไม่ไปตรวจ {5,6,7} เลย → พิมพ์ YES ผิด! (แถม 5,6,7 เป็น color=-1 พิมพ์ BBB!)",
+        "goodLabel": "4c.cpp (วน i = 1..N)",
+        "goodResult": "พอ i=5 เจอ color[5]==-1 เริ่ม BFS ใหม่ พบวงสามเหลี่ยม → พิมพ์ NO / 3 / 6 5 7!"
+      },
+      {
+        "title": "เดินย้อนจาก u และ v ขึ้นไปถึง 'ราก' แทนหยุดที่ 'LCA'",
+        "input": "6 7   (ตัวอย่างที่ 2 จาก PDF)\n1 2, 2 3, 3 4, 4 1, 4 5, 5 6, 6 4",
+        "badLabel": "ต่อ path(u→root) + path(v→root)",
+        "badResult": "รากคือ 1, LCA ของ (5,6) คือ 4 → จะได้ 5 4 1 4 6 หรือซ้ำจุด 4 กับ 1! ผิดเงื่อนไข 'ไม่ซ้ำกัน'!",
+        "goodLabel": "4c.cpp (หยุดที่ LCA)",
+        "goodResult": "เดินจาก 5 และ 6 ชนกันที่ LCA = 4 พอดี → ตอบ NO / 3 / 5 4 6!"
+      },
+      {
+        "title": "เข้าใจผิดว่า BFS จะเจอ 'วงคี่ที่สั้นที่สุด' เสมอ!",
+        "input": "7 8\n1 2, 2 3, 3 4, 4 5, 5 1\n5 6, 6 7, 7 5",
+        "badLabel": "คิดว่า 4c.cpp จะตอบสามเหลี่ยม 5 6 7 เสมอ",
+        "badResult": "ความจริง BFS เริ่มจาก 1 ไปเจอความขัดแย้งบนวง 5 เหลี่ยมก่อน! (ผลรันจริงของ 4c.cpp คือ NO / 5 / 3 2 1 5 4)",
+        "goodLabel": "ข้อโจทย์ 04C",
+        "goodResult": "PDF ระบุชัดว่า 'ตอบกลุ่มใดก็ได้ (ไม่จำเป็นต้องเป็นกลุ่มที่เล็กที่สุด)' ดังนั้น 3 2 1 5 4 ถูก 100%!"
+      },
+      {
+        "title": "ลืม reverse(path_v) หรือใช้ Recursive DFS บนสายยาว N = 2×10⁵",
+        "input": "กรณี A: 5-cycle 1-2-3-4-5-1\nกรณี B: สายคู่ปรับ 1-2-3-...-200000",
+        "badLabel": "ไม่ reverse(path_v) / Recursive DFS",
+        "badResult": "ถ้าไม่ reverse ลำดับจะกระโดดข้ามเช่น [3,2,1,4,5] ซึ่ง 1 กับ 4 ไม่ได้เป็นคู่ปรับกัน! และ DFS ลึก 2×10⁵ เสี่ยง Stack Overflow!",
+        "goodLabel": "4c.cpp",
+        "goodResult": "reverse(path_v) ได้ลำดับรอบวง [3,2,1,5,4] ถูกต้องทุกขอบ และ BFS ไม่ใช้ recursion เลย!"
+      }
+    ],
+    "whatIf": [
+      {
+        "q": "ถ้าโจทย์บังคับว่าต้องพิมพ์ 'วงคี่ที่สั้นที่สุด (Shortest Odd Cycle)' เท่านั้น?",
+        "a": "โค้ด BFS รอบเดียวไม่พอครับ! (ดูเคส 7 8 ด้านบนที่ได้ 5 แทน 3) วิธีแก้มาตรฐานคือทำ BFS จาก 'ทุกโหนด' s = 1..N (O(N(N+M))) แล้วเก็บ min ของ depth[u] + depth[v] + 1 เมื่อเจอ color[u] == color[v] (ซึ่งถ้าวงสั้นสุดผ่าน s ก็จะได้ความยาวจริงแน่นอน!)"
+      },
+      {
+        "q": "ถ้าเปลี่ยน BFS เป็น Iterative DFS (stack) บรรทัดดึงวงคี่ 47–69 จะพังไหม?",
+        "a": "ไม่พังเลยครับ! เพราะบรรทัด 50–57 เขียนลูป while (depth[a] > depth[b]) และ while (depth[b] > depth[a]) ดักไว้ครบแล้ว! (ใน BFS depth เท่ากันเสมอ แต่ใน DFS depth อาจต่างกันเป็นเลขคู่ เช่น 2 หรือ 4 ลูปนั้นจะยกให้เท่ากันก่อนหา LCA ได้ถูกต้อง 100%!)"
+      },
+      {
+        "q": "ถ้าโจทย์อนุญาตให้มี 'เส้นเชื่อมตัวเอง (self-loop: u == v)'?",
+        "a": "โค้ด 4c.cpp จะเข้า else if (color[v] == color[u]) แล้วตอบ NO / 1 / u ซึ่งจริงๆ ขัดกับเงื่อนไข k ≥ 3 ของโจทย์นี้ (แต่โจทย์รับประกัน u_i ≠ v_i)"
+      },
+      {
+        "q": "ถ้าโจทย์เปลี่ยนเป็น 'ระบาย 3 สี (A, B, C)' แทน 2 สี?",
+        "a": "คนละโลกเลยครับ! 2-Coloring แก้ได้ใน O(N + M) แต่ 3-Coloring เป็นปัญหา NP-complete ยังไม่มีอัลกอริทึมเวลาพหุนามที่รู้จัก (ต้อง backtracking + pruning ซึ่งทำได้เฉพาะ N เล็กๆ)"
+      },
+      {
+        "q": "ถ้าโจทย์ถามเพิ่มว่า 'มีกี่วิธีในการแบ่งสี' (เมื่อแบ่งได้)?",
+        "a": "ถ้ามี C Connected Components ที่แต่ละ component เป็น Bipartite หมด แต่ละ component สลับสี A↔B ทั้งกลุ่มได้อย่างอิสระ 2 แบบ ⇒ มีทั้งหมด 2ᶜ วิธี (อย่าลืม mod ถ้าโจทย์กำหนด เช่น 10⁹+7)!"
+      },
+      {
+        "q": "ถ้าอยากตรวจ Bipartite แบบ online (ทีละขอบ) โดยไม่ต้องเก็บ adj?",
+        "a": "ใช้ Parity DSU (Weighted / Rollback Union-Find หรือ DSU ขนาด 2N แบบ node x กับ x+N)! แค่ตรวจได้เร็วว่าขัดแย้งเมื่อไร แต่ถ้าต้องพิมพ์ 'วงคี่' ด้วย การใช้ BFS tree แบบ 4c.cpp สะอาดและง่ายกว่าเยอะครับ"
+      }
+    ],
+    "qa": [
+      {
+        "q": "ทำไมตอนเจอ color[v] == color[u] ใน BFS ถึงมั่นใจได้ว่า depth[u] == depth[v]?",
+        "a": "เพราะใน BFS ขอบทุกเส้นเชื่อมโหนดที่ความลึกต่างกันไม่เกิน 1 (|depth[u] - depth[v]| ≤ 1) และเราตั้ง color[x] = depth[x] mod 2 ดังนั้นถ้า color เท่ากัน ความลึกจึงต่างกัน 1 ไม่ได้ ต้องต่างกัน 0 (= เท่ากันเป๊ะ) เสมอครับ!",
+        "tip": "คำถามปราบเซียน! แถมชี้ต่อได้ว่าลูป while depth[a] > depth[b] ในบรรทัด 50–57 ทำให้โค้ดยังถูกแม้สลับไปใช้ DFS!"
+      },
+      {
+        "q": "พิสูจน์สั้นๆ ว่าทำไมวงที่ดึงได้จาก path_u + reverse(path_v) ถึงเป็น 'วงคี่' และ 'ไม่มีจุดซ้ำ' และ 'ยาว ≥ 3'?",
+        "a": "1) ไม่มีจุดซ้ำเพราะ a == b คือ LCA ตัวแรกที่ทั้งคู่ชนกัน เส้นทาง u→LCA และ v→LCA จึงไม่ทับจุดอื่นเลย  2) ความยาว = (d[u]-d[w]) + (d[v]-d[w]) + 1 เพราะสีเหมือนกัน d[u]+d[v] เป็นเลขคู่ บวก 1 จึงเป็นเลขคี่เสมอ  3) เพราะ u≠v ไม่มีขอบซ้ำ และ d[u]=d[v] จึงได้ u≠w, v≠w ทำให้แต่ละขา ≥ 1 ดังนั้นวงยาว ≥ 3 เสมอครับ"
+      },
+      {
+        "q": "ทำไมต้อง reverse(path_v) ก่อนเอามาต่อท้าย path_u?",
+        "a": "เพราะตอนไล่ parent path_u เก็บ [u, ..., พ่อ_u, LCA] ส่วน path_v เก็บ [v, ..., พ่อ_v, ลูกของ_LCA] ถ้าไม่ reverse จะกระโดดจาก LCA ไปโผล่ที่ v แทนลูกของ LCA ซึ่งอาจไม่มีเส้นเชื่อมกัน! หลัง reverse จะได้ [u, ..., LCA, ..., v] เดินตามเส้นเชื่อมจริงครบทุกคู่ครับ"
+      },
+      {
+        "q": "ใน BFS ถ้าเจอ color[v] == color[u] มีโอกาสไหมที่ v คือ parent[u]?",
+        "a": "ไม่มีทางครับ! เพราะตอนเราเดินจาก parent[u] มาค้นพบ u เราตั้ง color[u] = color[parent[u]] ^ 1 ทำให้พ่อกับลูกมีสีตรงข้ามกันเสมอ"
+      },
+      {
+        "q": "ทำไมต้องมีลูปนอก for (int i = 1; i <= n; i++) if (color[i] != -1) continue;?",
+        "a": "เพราะกราฟอาจไม่เชื่อมโยงกันครับ (เช่น ก้อนแรก 1-2-3-4-1 แบ่งได้ แต่อีกก้อน 5-6-7-5 เป็นสามเหลี่ยมแบ่งไม่ได้) ถ้าเริ่มแค่โหนด 1 จะพลาดก้อนหลังและตอบ YES ผิดพลาดทันที!"
+      },
+      {
+        "q": "4c.cpp การันตีไหมว่าจะพิมพ์ 'วงคี่ที่สั้นที่สุด' ในกราฟ?",
+        "a": "ไม่การันตีครับ! เช่นถ้ามี 5-cycle อยู่ติดโหนด 1 และมี 3-cycle ต่อออกไปด้านหลัง (5-6-7) BFS เริ่มที่ 1 จะเจอขัดแย้งบน 5-cycle ก่อนและตอบ NO / 5 / 3 2 1 5 4 แต่โจทย์ระบุชัดว่าตอบวงคี่ใดก็ได้ ไม่จำเป็นต้องเล็กที่สุดครับ",
+        "tip": "จำเคส 7 8 (1-2-3-4-5-1 + 5-6-7-5) ที่รันจริงได้ 5!"
+      },
+      {
+        "q": "ทำไมใช้ BFS แทน Recursive DFS และยังมีส่วนไหนซ้ำกับ 4a.cpp บ้าง?",
+        "a": "เพราะโจทย์เตือนสายยาวถึง N = 2×10⁵ ที่ทำให้ Recursive DFS เกิด Stack Overflow ได้ การใช้ queue จึงไม่พึ่ง call stack และถ้าให้เทียบกับ 4a.cpp ไฟล์ 4c.cpp ใส่ Fast I/O มาครบแล้วด้วยครับ"
+      },
+      {
+        "q": "ทำไม 4c.cpp ไม่ต้องเคลียร์ q ก่อนขึ้น component ถัดไป?",
+        "a": "เพราะเมื่อ component ปัจจุบันผ่านไปได้ ลูป while (!q.empty()) จะทำงานจน q ว่างเกลี้ยงอยู่แล้ว และถ้าเจอความขัดแย้งกลางคันก็จะพิมพ์ NO แล้ว return 0 ออกจาก main() ทันทีครับ"
+      }
+    ]
+  }
+];
+
+
 /* ==========================================================================
-   Interactive Simulators for ALL 9 Problems
+   Interactive Simulators for ALL 12 Problems
    ========================================================================== */
 
 (function () {
@@ -3506,6 +4403,433 @@ window.PROBLEMS_W3 = [
     run();
   }
 
+
+  /* ----------------------------------------------------------------------
+     W4-A: 4a.cpp (Connected Components — Iterative DFS)
+     ---------------------------------------------------------------------- */
+  function renderGroups(host) {
+    host.innerHTML = `
+      <div class="sim-box">
+        <h3 style="margin-top:0">🧪 จำลอง Iterative DFS นับกลุ่มเพื่อน (4a.cpp)</h3>
+        <div class="sim-controls">
+          <div class="field" style="width:76px">
+            <label>N (≤ 12)</label>
+            <input id="sim-g-n" type="number" value="7" min="1" max="12">
+          </div>
+          <div class="field grow">
+            <label>คู่เพื่อน (บรรทัดละ u v — เว้นว่างได้กรณี M=0)</label>
+            <textarea id="sim-g-edges">1 2
+3 2
+4 5
+6 4
+5 6</textarea>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn btn-primary btn-sm" id="sim-g-run">รัน DFS</button>
+            <button class="btn btn-sm" id="sim-g-chain">สายยาว (กัน RE)</button>
+            <button class="btn btn-sm" id="sim-g-iso">เคส M = 0</button>
+          </div>
+        </div>
+        <div id="sim-g-svg" class="graph-svg-wrap" style="margin-bottom:10px"></div>
+        <div id="sim-g-out" class="sim-output"></div>
+      </div>`;
+
+    const palette = ["#2563eb", "#ea580c", "#059669", "#7c3aed", "#db2777", "#0891b2", "#ca8a04", "#dc2626"];
+
+    const circlePos = (n, cx, cy, r) => {
+      const p = {};
+      if (n === 1) { p[1] = [cx, cy]; return p; }
+      for (let i = 1; i <= n; i++) {
+        const ang = -Math.PI / 2 + ((i - 1) * 2 * Math.PI) / n;
+        p[i] = [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      }
+      return p;
+    };
+
+    const run = () => {
+      const n = Math.max(1, Math.min(12, Number(host.querySelector("#sim-g-n").value) || 1));
+      host.querySelector("#sim-g-n").value = n;
+      const lines = host.querySelector("#sim-g-edges").value.trim().split("\n").filter(Boolean);
+      const adj = Array.from({ length: n + 1 }, () => []);
+      const edges = [];
+      for (const l of lines) {
+        const nums = parseNums(l);
+        if (nums.length >= 2) {
+          const u = nums[0], v = nums[1];
+          if (u >= 1 && u <= n && v >= 1 && v <= n && u !== v) {
+            adj[u].push(v); adj[v].push(u);
+            edges.push([u, v]);
+          }
+        }
+      }
+
+      const visited = Array(n + 1).fill(0);
+      const compId = Array(n + 1).fill(0);
+      const st = [];
+      let groups = 0, maxSize = 0, peakStack = 0;
+      const compDetails = [];
+
+      for (let i = 1; i <= n; i++) {
+        if (!visited[i]) {
+          groups++;
+          let curSize = 0;
+          const members = [];
+          const order = [];
+          visited[i] = 1;
+          st.push(i);
+          if (st.length > peakStack) peakStack = st.length;
+
+          while (st.length > 0) {
+            const u = st.pop();
+            curSize++;
+            compId[u] = groups;
+            members.push(u);
+            order.push(u);
+            for (const v of adj[u]) {
+              if (!visited[v]) {
+                visited[v] = 1;
+                st.push(v);
+                if (st.length > peakStack) peakStack = st.length;
+              }
+            }
+          }
+          if (curSize > maxSize) maxSize = curSize;
+          compDetails.push({ id: groups, size: curSize, order, color: palette[(groups - 1) % palette.length] });
+        }
+      }
+
+      const pos = circlePos(n, 220, 128, n <= 4 ? 72 : 92);
+      const edgeSvg = edges.map(([u, v]) => {
+        const c = palette[(compId[u] - 1) % palette.length];
+        return `<line x1="${pos[u][0]}" y1="${pos[u][1]}" x2="${pos[v][0]}" y2="${pos[v][1]}" stroke="${c}" stroke-width="2.6" opacity="0.72"/>`;
+      }).join("");
+      const nodeSvg = [];
+      for (let i = 1; i <= n; i++) {
+        const c = palette[(compId[i] - 1) % palette.length];
+        nodeSvg.push(`<g>
+          <circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="19" fill="${c}" stroke="#ffffff" stroke-width="2.5"/>
+          <text x="${pos[i][0]}" y="${pos[i][1] + 5}" text-anchor="middle" font-weight="800" font-size="13" fill="#ffffff">${i}</text>
+        </g>`);
+      }
+
+      host.querySelector("#sim-g-svg").innerHTML = `<svg viewBox="0 0 440 256" width="100%" style="max-width:480px">${edgeSvg}${nodeSvg.join("")}</svg>`;
+      host.querySelector("#sim-g-out").innerHTML = `
+        <div class="callout callout-ok" style="margin-bottom:10px">
+          <strong>ผลลัพธ์ 4a.cpp:</strong> <code style="font-size:1.05em">${groups} ${maxSize}</code>
+          — จำนวนกลุ่ม = <strong>${groups}</strong>, กลุ่มใหญ่สุด = <strong>${maxSize}</strong>, ขนาด stack สูงสุด = <strong>${peakStack}</strong> (≤ N = ${n}!)
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${compDetails.map(d => `<div class="metric-box" style="border-left:4px solid ${d.color}">
+            <label>กลุ่ม #${d.id} (ขนาด ${d.size})</label>
+            <strong class="mono">${d.order.join(" → ")}</strong>
+          </div>`).join("")}
+        </div>`;
+    };
+
+    host.querySelector("#sim-g-run").onclick = run;
+    host.querySelector("#sim-g-chain").onclick = () => {
+      host.querySelector("#sim-g-n").value = "8";
+      host.querySelector("#sim-g-edges").value = "1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8";
+      run();
+    };
+    host.querySelector("#sim-g-iso").onclick = () => {
+      host.querySelector("#sim-g-n").value = "5";
+      host.querySelector("#sim-g-edges").value = "";
+      run();
+    };
+    run();
+  }
+
+  /* ----------------------------------------------------------------------
+     W4-B: 4b.cpp (Maze BFS + parent_dir backtrack)
+     ---------------------------------------------------------------------- */
+  function renderMaze(host) {
+    let grid = ["S..#E", ".#...", ".#.#.", ".E.#."];
+
+    const runBFS = () => {
+      const r = grid.length;
+      const c = grid[0].length;
+      let sr = -1, sc = -1;
+      for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) if (grid[i][j] === "S") { sr = i; sc = j; }
+
+      const dr = [-1, 1, 0, 0];
+      const dc = [0, 0, -1, 1];
+      const dirCh = ["U", "D", "L", "R"];
+      const arrow = { U: "↑", D: "↓", L: "←", R: "→", S: "S" };
+
+      const parentDir = Array.from({ length: r }, () => Array(c).fill(0));
+      const dist = Array.from({ length: r }, () => Array(c).fill(-1));
+      const q = [];
+      let er = -1, ec = -1;
+      if (sr !== -1) {
+        parentDir[sr][sc] = "S";
+        dist[sr][sc] = 0;
+        q.push([sr, sc]);
+      }
+
+      let head = 0;
+      while (head < q.length) {
+        const [cr, cc] = q[head++];
+        if (grid[cr][cc] === "E") { er = cr; ec = cc; break; }
+        for (let i = 0; i < 4; i++) {
+          const nr = cr + dr[i], nc = cc + dc[i];
+          if (nr >= 0 && nr < r && nc >= 0 && nc < c && grid[nr][nc] !== "#" && parentDir[nr][nc] === 0) {
+            parentDir[nr][nc] = dirCh[i];
+            dist[nr][nc] = dist[cr][cc] + 1;
+            q.push([nr, nc]);
+          }
+        }
+      }
+
+      const onPath = new Set();
+      let pathStr = "";
+      if (er !== -1) {
+        let cr = er, cc = ec;
+        while (parentDir[cr][cc] !== "S") {
+          onPath.add(`${cr},${cc}`);
+          const d = parentDir[cr][cc];
+          pathStr += d;
+          if (d === "U") cr++;
+          else if (d === "D") cr--;
+          else if (d === "L") cc++;
+          else if (d === "R") cc--;
+        }
+        pathStr = pathStr.split("").reverse().join("");
+      }
+
+      const cells = [];
+      for (let i = 0; i < r; i++) {
+        for (let j = 0; j < c; j++) {
+          const ch = grid[i][j];
+          const isP = onPath.has(`${i},${j}`);
+          let cls = "maze-cell";
+          let main = ch;
+          let sub = "";
+          if (ch === "#") { cls += " wall"; main = "#"; }
+          else if (ch === "S") { cls += " start"; main = "S"; sub = "d=0"; }
+          else if (ch === "E") {
+            cls += (i === er && j === ec) ? " exit reached" : " exit";
+            main = "E";
+            sub = dist[i][j] >= 0 ? `d=${dist[i][j]}` : "×";
+          } else if (isP) {
+            cls += " on-path";
+            main = arrow[parentDir[i][j]];
+            sub = `d=${dist[i][j]}`;
+          } else if (parentDir[i][j] !== 0) {
+            cls += " visited";
+            main = arrow[parentDir[i][j]];
+            sub = `d=${dist[i][j]}`;
+          } else {
+            main = ".";
+          }
+          cells.push(`<button type="button" class="${cls}" data-cell="${i},${j}" title="แตะเพื่อสลับ . กับ #">${main}${sub ? `<small>${sub}</small>` : ""}</button>`);
+        }
+      }
+
+      host.querySelector("#sim-mz-grid").innerHTML = `<div class="maze-grid" style="grid-template-columns:repeat(${c}, auto)">${cells.join("")}</div>`;
+      host.querySelectorAll("[data-cell]").forEach(btn => {
+        btn.onclick = () => {
+          const [rr, cc] = btn.dataset.cell.split(",").map(Number);
+          if (grid[rr][cc] === "S" || grid[rr][cc] === "E") return;
+          const row = grid[rr].split("");
+          row[cc] = row[cc] === "#" ? "." : "#";
+          grid[rr] = row.join("");
+          runBFS();
+        };
+      });
+
+      host.querySelector("#sim-mz-out").innerHTML = er === -1
+        ? `<div class="callout callout-danger" style="margin:0"><strong>ผลลัพธ์ 4b.cpp:</strong> <code>-1</code> — ไม่มีเส้นทางจาก S ไปถึง E ช่องใดเลย!</div>`
+        : `<div class="callout callout-ok" style="margin:0"><strong>ผลลัพธ์ 4b.cpp:</strong> <code>${pathStr.length}</code> / <code style="letter-spacing:1px">${pathStr}</code> — พบทางออกใกล้สุดที่ (${er + 1}, ${ec + 1}) ก่อน E อื่น! (ลูกศรแสดง <code>parent_dir</code> ที่ก้าวเข้ามา)</div>`;
+    };
+
+    host.innerHTML = `
+      <div class="sim-box">
+        <h3 style="margin-top:0">🧪 แตะช่อง . / # เพื่อสร้างกำแพงและดู BFS (4b.cpp)</h3>
+        <div class="sim-controls">
+          <button class="btn btn-sm btn-primary" id="sim-mz-ex1">ตัวอย่าง 1 (2 ทางออก: DDDR)</button>
+          <button class="btn btn-sm" id="sim-mz-ex2">ตัวอย่าง 2 (ตัน: -1)</button>
+          <button class="btn btn-sm" id="sim-mz-ex3">บังคับอ้อมบน (RRDRRU)</button>
+        </div>
+        <div id="sim-mz-grid" style="overflow-x:auto;margin-bottom:10px;text-align:center"></div>
+        <div id="sim-mz-out" class="sim-output"></div>
+      </div>`;
+
+    host.querySelector("#sim-mz-ex1").onclick = () => { grid = ["S..#E", ".#...", ".#.#.", ".E.#."]; runBFS(); };
+    host.querySelector("#sim-mz-ex2").onclick = () => { grid = ["S#E", "##.", "..."]; runBFS(); };
+    host.querySelector("#sim-mz-ex3").onclick = () => { grid = ["S..#E", ".#...", ".#.#.", "#E.#."]; runBFS(); };
+    runBFS();
+  }
+
+  /* ----------------------------------------------------------------------
+     W4-C: 4c.cpp (Bipartite 2-Coloring + Odd Cycle Extractor)
+     ---------------------------------------------------------------------- */
+  function renderTeams(host) {
+    host.innerHTML = `
+      <div class="sim-box">
+        <h3 style="margin-top:0">🧪 จำลอง BFS แบ่ง 2 สี + ดึงวงคี่ผ่าน LCA (4c.cpp)</h3>
+        <div class="sim-controls">
+          <div class="field" style="width:76px">
+            <label>N (≤ 12)</label>
+            <input id="sim-tm-n" type="number" value="6" min="1" max="12">
+          </div>
+          <div class="field grow">
+            <label>คู่ปรับ (บรรทัดละ u v)</label>
+            <textarea id="sim-tm-edges">1 2
+2 3
+3 4
+4 1
+4 5
+5 6
+6 4</textarea>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn btn-primary btn-sm" id="sim-tm-run">ตรวจ 2 สี</button>
+            <button class="btn btn-sm" id="sim-tm-s1">ตัวอย่าง 1 (YES)</button>
+            <button class="btn btn-sm" id="sim-tm-s2">ตัวอย่าง 2 (NO 3)</button>
+            <button class="btn btn-sm" id="sim-tm-disc">กราฟขาดตอน</button>
+            <button class="btn btn-sm" id="sim-tm-5v3">5-cycle vs 3-cycle</button>
+          </div>
+        </div>
+        <div id="sim-tm-svg" class="graph-svg-wrap" style="margin-bottom:10px"></div>
+        <div id="sim-tm-out" class="sim-output"></div>
+      </div>`;
+
+    const run = () => {
+      const n = Math.max(1, Math.min(12, Number(host.querySelector("#sim-tm-n").value) || 1));
+      host.querySelector("#sim-tm-n").value = n;
+      const lines = host.querySelector("#sim-tm-edges").value.trim().split("\n").filter(Boolean);
+      const adj = Array.from({ length: n + 1 }, () => []);
+      const edges = [];
+      for (const l of lines) {
+        const nums = parseNums(l);
+        if (nums.length >= 2) {
+          const u = nums[0], v = nums[1];
+          if (u >= 1 && u <= n && v >= 1 && v <= n && u !== v) {
+            adj[u].push(v); adj[v].push(u);
+            edges.push([u, v]);
+          }
+        }
+      }
+
+      const color = Array(n + 1).fill(-1);
+      const parent = Array(n + 1).fill(0);
+      const depth = Array(n + 1).fill(0);
+      let cycle = null;
+      let conflict = null;
+      let lcaNode = null;
+
+      outer:
+      for (let i = 1; i <= n; i++) {
+        if (color[i] !== -1) continue;
+        color[i] = 0; parent[i] = 0; depth[i] = 0;
+        const q = [i];
+        let head = 0;
+        while (head < q.length) {
+          const u = q[head++];
+          for (const v of adj[u]) {
+            if (color[v] === -1) {
+              color[v] = color[u] ^ 1;
+              parent[v] = u;
+              depth[v] = depth[u] + 1;
+              q.push(v);
+            } else if (color[v] === color[u]) {
+              conflict = [u, v];
+              const pathU = [], pathV = [];
+              let a = u, b = v;
+              while (depth[a] > depth[b]) { pathU.push(a); a = parent[a]; }
+              while (depth[b] > depth[a]) { pathV.push(b); b = parent[b]; }
+              while (a !== b) { pathU.push(a); pathV.push(b); a = parent[a]; b = parent[b]; }
+              lcaNode = a;
+              pathU.push(a);
+              pathV.reverse();
+              for (const x of pathV) pathU.push(x);
+              cycle = pathU;
+              break outer;
+            }
+          }
+        }
+      }
+
+      const cycEdgeSet = new Set();
+      if (cycle) {
+        for (let i = 0; i < cycle.length; i++) {
+          const x = cycle[i], y = cycle[(i + 1) % cycle.length];
+          cycEdgeSet.add(`${Math.min(x, y)}-${Math.max(x, y)}`);
+        }
+      }
+
+      const pos = {};
+      for (let i = 1; i <= n; i++) {
+        const ang = -Math.PI / 2 + ((i - 1) * 2 * Math.PI) / n;
+        pos[i] = [220 + (n <= 4 ? 74 : 94) * Math.cos(ang), 128 + (n <= 4 ? 74 : 94) * Math.sin(ang)];
+      }
+      if (n === 1) pos[1] = [220, 128];
+
+      const edgeSvg = edges.map(([u, v]) => {
+        const key = `${Math.min(u, v)}-${Math.max(u, v)}`;
+        const isCyc = cycEdgeSet.has(key);
+        const isConf = conflict && ((conflict[0] === u && conflict[1] === v) || (conflict[0] === v && conflict[1] === u));
+        const stroke = isConf ? "#dc2626" : isCyc ? "#ea580c" : "#94a3b8";
+        const sw = isCyc ? 4.2 : 2;
+        const dash = isConf ? ' stroke-dasharray="6,4"' : "";
+        return `<line x1="${pos[u][0]}" y1="${pos[u][1]}" x2="${pos[v][0]}" y2="${pos[v][1]}" stroke="${stroke}" stroke-width="${sw}"${dash}/>`;
+      }).join("");
+
+      const nodeSvg = [];
+      for (let i = 1; i <= n; i++) {
+        const fill = color[i] === 0 ? "#2563eb" : color[i] === 1 ? "#ec4899" : "#64748b";
+        const ring = (cycle && cycle.includes(i)) ? "#ea580c" : "#ffffff";
+        const rw = (cycle && cycle.includes(i)) ? 4 : 2.5;
+        const lbl = color[i] === 0 ? "A" : color[i] === 1 ? "B" : "?";
+        nodeSvg.push(`<g>
+          <circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="20" fill="${fill}" stroke="${ring}" stroke-width="${rw}"/>
+          <text x="${pos[i][0]}" y="${pos[i][1] + 1}" text-anchor="middle" font-weight="800" font-size="13" fill="#ffffff">${i}</text>
+          <text x="${pos[i][0]}" y="${pos[i][1] + 13}" text-anchor="middle" font-weight="700" font-size="9" fill="#f8fafc">${lbl}${lcaNode === i ? "*" : ""}</text>
+        </g>`);
+      }
+
+      host.querySelector("#sim-tm-svg").innerHTML = `<svg viewBox="0 0 440 256" width="100%" style="max-width:480px">${edgeSvg}${nodeSvg.join("")}</svg>`;
+
+      if (!cycle) {
+        const str = color.slice(1).map(c => (c === 0 ? "A" : "B")).join("");
+        host.querySelector("#sim-tm-out").innerHTML = `
+          <div class="callout callout-ok" style="margin:0">
+            <strong>ผลลัพธ์ 4c.cpp:</strong> <code>YES</code> / <code>${str}</code> — สีฟ้า (A) และสีชมพู (B) ไม่มีคู่ปรับใดสีชนกันเลย!
+          </div>`;
+      } else {
+        host.querySelector("#sim-tm-out").innerHTML = `
+          <div class="callout callout-danger" style="margin:0">
+            <strong>ผลลัพธ์ 4c.cpp:</strong> <code>NO</code> | ความยาวคี่ k = <code>${cycle.length}</code> | วง: <code>${cycle.join(" ")}</code><br>
+            <span style="font-size:0.83rem">ขอบขัดแย้ง (เส้นประแดง): <code>(${conflict[0]}, ${conflict[1]})</code> ทั้งคู่ depth=${depth[conflict[0]]} และสี ${color[conflict[0]] === 0 ? "A" : "B"} · LCA* = <code>${lcaNode}</code></span>
+          </div>`;
+      }
+    };
+
+    host.querySelector("#sim-tm-run").onclick = run;
+    host.querySelector("#sim-tm-s1").onclick = () => {
+      host.querySelector("#sim-tm-n").value = "5";
+      host.querySelector("#sim-tm-edges").value = "1 2\n2 3\n4 3\n5 1";
+      run();
+    };
+    host.querySelector("#sim-tm-s2").onclick = () => {
+      host.querySelector("#sim-tm-n").value = "6";
+      host.querySelector("#sim-tm-edges").value = "1 2\n2 3\n3 4\n4 1\n4 5\n5 6\n6 4";
+      run();
+    };
+    host.querySelector("#sim-tm-disc").onclick = () => {
+      host.querySelector("#sim-tm-n").value = "7";
+      host.querySelector("#sim-tm-edges").value = "1 2\n2 3\n3 4\n4 1\n5 6\n6 7\n7 5";
+      run();
+    };
+    host.querySelector("#sim-tm-5v3").onclick = () => {
+      host.querySelector("#sim-tm-n").value = "7";
+      host.querySelector("#sim-tm-edges").value = "1 2\n2 3\n3 4\n4 5\n5 1\n5 6\n6 7\n7 5";
+      run();
+    };
+    run();
+  }
+
   window.SIMULATORS = {
     "w1-cupongduo": renderCupong,
     "w1-market": renderMarket,
@@ -3515,7 +4839,10 @@ window.PROBLEMS_W3 = [
     "w2-lca": renderLCA,
     "w3-booking": renderBooking,
     "w3-tailor": renderTailor,
-    "w3-logmerge": renderLogMerge
+    "w3-logmerge": renderLogMerge,
+    "w4-groups": renderGroups,
+    "w4-maze": renderMaze,
+    "w4-teams": renderTeams
   };
 })();
 
@@ -3528,7 +4855,8 @@ window.PROBLEMS_W3 = [
   const PROBLEMS = [
     ...(window.PROBLEMS_W1 || []),
     ...(window.PROBLEMS_W2 || []),
-    ...(window.PROBLEMS_W3 || [])
+    ...(window.PROBLEMS_W3 || []),
+    ...(window.PROBLEMS_W4 || [])
   ];
   const SOURCE = window.SOURCE_CODE || {};
 
@@ -3575,13 +4903,13 @@ window.PROBLEMS_W3 = [
     if (/^\s*#/.test(codePart)) {
       return `<span class="tok-inc">${escaped}</span>${cmtPart}`;
     }
-    const tokenRe = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:include|using|namespace|const|return|if|else|for|while|continue|break|struct|auto|true|false)\b|\b(?:int|long|bool|void|char|double|vector|multiset|set|priority_queue|greater|string|pair)\b|\b\d+(?:LL|ULL|L)?\b|\b(?:sort|lower_bound|upper_bound|min|max|swap|prev|find|erase|insert|push_back|push|pop|top|size|empty|begin|end|cin|cout|endl|sync_with_stdio|tie|NULL)\b)/g;
+    const tokenRe = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:include|using|namespace|const|return|if|else|for|while|continue|break|struct|auto|true|false)\b|\b(?:int|long|bool|void|char|double|size_t|vector|multiset|set|priority_queue|queue|greater|string|pair)\b|\b\d+(?:LL|ULL|L)?\b|\b(?:sort|reverse|lower_bound|upper_bound|min|max|swap|prev|find|erase|insert|push_back|pop_back|back|front|reserve|push|pop|top|size|empty|begin|end|cin|cout|endl|sync_with_stdio|tie|NULL)\b)/g;
     out = escaped.replace(tokenRe, (m) => {
       if (m[0] === '"' || m[0] === "'") return `<span class="tok-str">${m}</span>`;
       if (/^\d/.test(m)) return `<span class="tok-num">${m}</span>`;
       if (/^(include|using|namespace|const|return|if|else|for|while|continue|break|struct|auto|true|false)$/.test(m))
         return `<span class="tok-kw">${m}</span>`;
-      if (/^(int|long|bool|void|char|double|vector|multiset|set|priority_queue|greater|string|pair)$/.test(m))
+      if (/^(int|long|bool|void|char|double|size_t|vector|multiset|set|priority_queue|queue|greater|string|pair)$/.test(m))
         return `<span class="tok-type">${m}</span>`;
       return `<span class="tok-fn">${m}</span>`;
     });
@@ -3614,11 +4942,11 @@ window.PROBLEMS_W3 = [
   }
 
   function weekBadgeClass(w) {
-    return w === 1 ? "badge-w1" : w === 2 ? "badge-w2" : "badge-w3";
+    return w === 1 ? "badge-w1" : w === 2 ? "badge-w2" : w === 3 ? "badge-w3" : "badge-w4";
   }
 
   function weekColor(w) {
-    return w === 1 ? "var(--w1)" : w === 2 ? "var(--w2)" : "var(--w3)";
+    return w === 1 ? "var(--w1)" : w === 2 ? "var(--w2)" : w === 3 ? "var(--w3)" : "var(--w4)";
   }
 
   /* Apply Theme & Font Size */
@@ -3723,14 +5051,14 @@ window.PROBLEMS_W3 = [
       <button class="nav-item ${currentView.page === 'audit' ? 'active' : ''}" data-nav="audit">
         <span class="nav-item-badge">Audit</span>
         <div class="nav-item-body">
-          <div class="nav-item-title">จุดเสี่ยงในโค้ดจริง 10 ไฟล์</div>
+          <div class="nav-item-title">จุดเสี่ยงในโค้ดจริง 13 ไฟล์</div>
           <div class="nav-item-sub">Fast I/O · long long · edge case</div>
         </div>
       </button>
-      ${[1, 2, 3].map(w => `
+      ${[1, 2, 3, 4].map(w => `
         <div class="nav-section-label">
           <span><span class="week-dot" style="background:${weekColor(w)}"></span>สัปดาห์ที่ ${w}</span>
-          <span>${w === 1 ? 'BS / STL' : w === 2 ? 'RMQ / LCA' : 'Greedy'}</span>
+          <span>${w === 1 ? 'BS / STL' : w === 2 ? 'RMQ / LCA' : w === 3 ? 'Greedy' : 'Graph / BFS'}</span>
         </div>
         ${PROBLEMS.filter(p => p.week === w).map(p => {
           const pp = getProbProgress(p);
@@ -3756,9 +5084,9 @@ window.PROBLEMS_W3 = [
     const ms = document.getElementById("m-head-sub");
     if (currentView.page === "home") {
       mt.textContent = "Algo Defense 2569";
-      ms.textContent = "คู่มืออธิบายโค้ด 9 ข้อ (ครบ 3 สัปดาห์)";
+      ms.textContent = "คู่มืออธิบายโค้ด 12 ข้อ (ครบ 4 สัปดาห์)";
     } else if (currentView.page === "audit") {
-      mt.textContent = "Code Audit 10 ไฟล์";
+      mt.textContent = "Code Audit 13 ไฟล์";
       ms.textContent = "จุดควรระวังในโค้ดที่ส่งจริง";
     } else {
       const p = PROBLEMS.find(x => x.id === currentView.probId);
@@ -3797,11 +5125,11 @@ window.PROBLEMS_W3 = [
       <div class="hero-card">
         <div class="hero-eyebrow">🎯 Algorithm Design 2569 · นัดอธิบายโค้ด (10%)</div>
         <h2>ตอบได้ทุกคำถามที่อาจารย์สงสัย — ทั้งบนคอมและมือถือ</h2>
-        <p>รวมโค้ดจริงที่ส่งครบทั้ง <strong>10 ไฟล์ (9 โจทย์หลัก + 03cn.cpp)</strong> จากสัปดาห์ที่ 1–3 พร้อมแกะโค้ดทีละบรรทัด, ข้อพิสูจน์, Big-O, ชุดทดสอบล้มวิธีง่าย, แนวแก้เมื่อเปลี่ยนโจทย์, Mini-Lab ลองรันสด และ Flashcards ฝึกตอบ!</p>
+        <p>รวมโค้ดจริงที่ส่งครบทั้ง <strong>13 ไฟล์ (12 โจทย์หลัก + 03cn.cpp)</strong> จากสัปดาห์ที่ 1–4 พร้อมแกะโค้ดทีละบรรทัด, ข้อพิสูจน์, Big-O, ชุดทดสอบล้มวิธีง่าย, แนวแก้เมื่อเปลี่ยนโจทย์, Mini-Lab ลองรันสด และ Flashcards ฝึกตอบ!</p>
         <div class="hero-meta-grid">
           <div class="hero-stat"><strong>คนละ 15 นาที</strong><span>สุ่มเลือก 1 ข้อ ไม่บอกล่วงหน้า</span></div>
           <div class="hero-stat"><strong>เปิดโค้ดได้</strong><span>วัดความเข้าใจ ไม่ใช่ท่องจำ</span></div>
-          <div class="hero-stat"><strong>${PROBLEMS.length} โจทย์หลัก</strong><span>รวม 10 ไฟล์ (.cpp) ครบ 3 สัปดาห์</span></div>
+          <div class="hero-stat"><strong>${PROBLEMS.length} โจทย์หลัก</strong><span>รวม 13 ไฟล์ (.cpp) ครบ 4 สัปดาห์</span></div>
           <div class="hero-stat"><strong>${prog.mastered}/${prog.total} ข้อคล่อง</strong><span>ฝึกตอบครบ ${prog.pct}% แล้ว</span></div>
         </div>
         <div class="hero-buttons">
@@ -3831,9 +5159,9 @@ window.PROBLEMS_W3 = [
         </div>
       </div>
 
-      <h3 class="section-title">⚡ ตาราง Cheat Sheet สรุปเทียบทั้ง 9 ข้อ</h3>
+      <h3 class="section-title">⚡ ตาราง Cheat Sheet สรุปเทียบทั้ง 12 ข้อ</h3>
       <div class="filter-bar">
-        ${[["all", "ทั้งหมด (9)"], ["1", "สัปดาห์ 1"], ["2", "สัปดาห์ 2"], ["3", "สัปดาห์ 3"]].map(([val, lbl]) =>
+        ${[["all", "ทั้งหมด (12)"], ["1", "สัปดาห์ 1"], ["2", "สัปดาห์ 2"], ["3", "สัปดาห์ 3"], ["4", "สัปดาห์ 4"]].map(([val, lbl]) =>
           `<button class="pill-btn ${cheatFilter === val ? 'active' : ''}" data-cfilter="${val}">${lbl}</button>`
         ).join("")}
       </div>
@@ -3914,20 +5242,23 @@ window.PROBLEMS_W3 = [
       { file: "algo03a_booking.cpp", w: 3, id: "w3-booking", io: "ขาด", ll: "int (ถ้าเวลา >2e9 ต้องเปลี่ยน)", issue: "lastfinish = -1 ใช้ไม่ได้ถ้าเวลาเริ่ม s ติดลบ!", ok: "เรียง a.f < b.f (strict <), เงื่อนไข >= ต่อเนื่องได้!" },
       { file: "algo03b_tailor.cpp", w: 3, id: "w3-tailor", io: "ขาด", ll: "ครบ (p, d, cur, ans) ✅", issue: "ไม่มี bug! แค่ขาด fast I/O ถ้า N ใหญ่มาก", ok: "EDF (a.d < b.d), ans เริ่ม 0, รองรับ 2×10¹⁴ สบายๆ!" },
       { file: "03c.cpp", w: 3, id: "w3-logmerge", io: "ขาด", ll: "ครบ (pq, sum, ans) ✅", issue: "k==1 จะหารด้วย 0 (% 0); ขาด #include <functional> และ fast I/O เมื่อ N=5×10⁵", ok: "ล้างเศษ rem ในรอบแรกถูกต้อง 100% รวมถึงเคส k > n!" },
-      { file: "03cn.cpp", w: 3, id: "w3-logmerge", io: "ขาด", ll: "ครบ", issue: "⚠️ ไฟล์เวอร์ชันเก่าที่พัง! รับ k มาแต่ไม่ได้ใช้ ดันรวมทีละ 2 ตลอด!", ok: "ใช้เป็นตัวอย่างเปรียบเทียบ 'โค้ดง่ายกว่านี้พังยังไง' ได้ดีมาก!" }
+      { file: "03cn.cpp", w: 3, id: "w3-logmerge", io: "ขาด", ll: "ครบ", issue: "⚠️ ไฟล์เวอร์ชันเก่าที่พัง! รับ k มาแต่ไม่ได้ใช้ ดันรวมทีละ 2 ตลอด!", ok: "ใช้เป็นตัวอย่างเปรียบเทียบ 'โค้ดง่ายกว่านี้พังยังไง' ได้ดีมาก!" },
+      { file: "4a.cpp", w: 4, id: "w4-groups", io: "ขาด", ll: "int พอ (N ≤ 2×10⁵)", issue: "ยังไม่ได้ใส่ Fast I/O (อ่าน 4×10⁵ จำนวนเมื่อ M=2×10⁵)", ok: "Iterative DFS + st.reserve(n) กัน Stack Overflow, vector<char> visited, มาร์กก่อน push!" },
+      { file: "4b.cpp", w: 4, id: "w4-maze", io: "มีแล้ว! ✅", ll: "int พอ (R, C ≤ 1000)", issue: "ไม่มี bug! (ระวังอธิบายเรื่อง '\0' vs '0' ใน parent_dir และทิศตอน backtrack)", ok: "Fast I/O, parent_dir 1 byte/ช่อง (~1 MB), หยุดที่ E แรกที่ pop, reverse path ถูกต้อง!" },
+      { file: "4c.cpp", w: 4, id: "w4-teams", io: "มีแล้ว! ✅", ll: "int พอ (N ≤ 2×10⁵)", issue: "ไม่การันตีวงคี่ที่สั้นที่สุด (โจทย์ไม่บังคับ); color/parent ใช้ int (รวม ~2.4 MB ยังเหลือเฟือ)", ok: "Fast I/O, BFS ครบทุก component (กันขาดตอน & Stack Overflow), สกัด simple odd cycle ผ่าน LCA!" }
     ];
 
     host.innerHTML = `
       <div class="prob-header">
-        <div class="prob-header-top"><span class="badge badge-warn">Code Review ทั้งหมด 10 ไฟล์</span></div>
+        <div class="prob-header-top"><span class="badge badge-warn">Code Review ทั้งหมด 13 ไฟล์</span></div>
         <h2>🛡️ สรุปจุดสังเกตและจุดเสี่ยงในโค้ดจริงที่ส่ง</h2>
         <p>อ่านหน้านี้ก่อนเข้าห้อง 2 นาที! ถ้ารู้จุดอ่อนในโค้ดตัวเองล่วงหน้า เวลาอาจารย์ทักจะตอบได้ทันทีแบบมือโปร</p>
       </div>
 
       <div class="callout callout-warn">
         <strong class="c-head">💡 สรุปรวดเดียว 3 ข้อที่อาจารย์มักทักในโค้ดชุดนี้:</strong>
-        1. <strong>Fast I/O:</strong> มีแค่ <code>w2.cpp</code> เท่านั้นที่ใส่ <code>sync_with_stdio(false); cin.tie(NULL);</code> ไฟล์อื่นยังไม่ได้ใส่ (สำคัญสุดคือ <code>03c.cpp</code> เมื่อ N=5×10⁵ และ <code>mou.cpp</code>/<code>w3.cpp</code> เมื่อ Q ใหญ่)<br>
-        2. <strong>สมมติฐานที่ซ่อนในโค้ด:</strong> <code>saletarget.cpp</code> (ยอดขาย ≥ 0), <code>w3.cpp</code> (par &lt; i), <code>algo03a_booking.cpp</code> (s ≥ 0), <code>03c.cpp</code> (k ≥ 2)<br>
+        1. <strong>Fast I/O:</strong> มีแค่ <code>w2.cpp</code>, <code>4b.cpp</code>, และ <code>4c.cpp</code> ที่ใส่ <code>sync_with_stdio(false); cin.tie(NULL);</code> ไฟล์อื่นยังไม่ได้ใส่ (สำคัญสุดคือ <code>03c.cpp</code> เมื่อ N=5×10⁵, <code>mou.cpp</code>/<code>w3.cpp</code> เมื่อ Q ใหญ่, และ <code>4a.cpp</code> เมื่อ M=2×10⁵)<br>
+        2. <strong>สมมติฐานที่ซ่อนในโค้ด:</strong> <code>saletarget.cpp</code> (ยอดขาย ≥ 0), <code>w3.cpp</code> (par &lt; i), <code>algo03a_booking.cpp</code> (s ≥ 0), <code>03c.cpp</code> (k ≥ 2), <code>4a.cpp</code>/<code>4c.cpp</code> (กราฟไม่มีทิศทาง &amp; กัน Stack Overflow ด้วย stack/BFS), <code>4b.cpp</code> (ทุกก้าวหนัก 1)<br>
         3. <strong>03cn.cpp ใน week3.zip:</strong> คือไฟล์เก่าที่ลืมใช้ตัวแปร k (รวมทีละ 2 ตลอด) — ให้ยืนยันกับอาจารย์ว่าไฟล์ส่งจริงที่ถูกคือ <code>03c.cpp</code>!
       </div>
 
@@ -4354,7 +5685,7 @@ window.PROBLEMS_W3 = [
       : SEARCH_INDEX.slice(0, 12);
     const box = document.getElementById("search-results");
     if (!res.length) {
-      box.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-soft)">ไม่พบคำว่า “${esc(q)}” — ลองค้นเช่น <code>lower_bound</code>, <code>48271LL</code>, <code>rem</code>, <code>overflow</code>, <code>tie</code></div>`;
+      box.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-soft)">ไม่พบคำว่า “${esc(q)}” — ลองค้นเช่น <code>lower_bound</code>, <code>48271LL</code>, <code>rem</code>, <code>BFS</code>, <code>bipartite</code>, <code>stack overflow</code></div>`;
       return;
     }
     box.innerHTML = res.map((r, i) => `
